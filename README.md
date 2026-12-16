@@ -8,35 +8,23 @@
 
 *İstanbul 360° · Haliç’ten tarihî yarımadaya bakış, 1600 yılı için hazırlanan temsili panorama.*
 
-[Hızlı başlangıç](#hızlı-başlangıç) · [Gezi rotaları](#gezi-rotaları) · [Geliştirme](#geliştirme) · [Kaynaklar ve kullanım hakları](#kaynaklar-ve-kullanım-hakları)
-
-## Hızlı başlangıç
-
-Python 3 ile siteyi ek paket kurmadan gezebilirsiniz. [ZIP dosyasını indirin](https://github.com/Pitcairns/Devlet-i-Aliyye/archive/refs/heads/main.zip), arşivi açın ve `package.json` dosyasının bulunduğu klasörde terminali başlatın. Git kullanıyorsanız aşağıdaki üç komutu sırayla çalıştırın. ZIP indirdiyseniz yalnızca son komutu çalıştırın.
-
-```bash
-git clone https://github.com/Pitcairns/Devlet-i-Aliyye.git
-cd Devlet-i-Aliyye
-python3 -m http.server 4173 --bind 127.0.0.1 --directory dist
-```
-
-Windows’ta son komutta `python3` yerine `py` kullanabilirsiniz. Terminali açık tutup [ana sayfaya](http://127.0.0.1:4173/) gidin. Sayfayı kaydırarak veya yön tuşlarıyla sekiz ana bölüm arasında gezinin. **Keşfet** menüsünden tüm koleksiyonlara ulaşabilirsiniz.
-
-> Aşağıdaki ziyaret bağlantıları bilgisayarınızda çalışan siteyi açar. Statik önizlemede ilerlemeniz tarayıcıda saklanır. Hesap eşitleme, çevrimiçi karşılaşmalar ve ortak puan tablosu için sunucu gerekir.
+[Gezi rotaları](#gezi-rotaları) · [Koleksiyonlar ve atölyeler](#koleksiyonlar-ve-atölyeler) · [Proje yapısı](#proje-yapısı) · [Kaynaklar ve kullanım hakları](#kaynaklar-ve-kullanım-hakları)
 
 ## Gezi rotaları
 
+Ana sayfayı kaydırarak veya yön tuşlarıyla sekiz ana bölüm arasında gezinebilirsiniz. **Keşfet** menüsünden tüm koleksiyonlara ulaşabilirsiniz.
+
 ### 1. İstanbul’u aynı noktadan üç kez görün
 
-[İstanbul 360°](http://127.0.0.1:4173/?bolum=city) içinde **Süleymaniye** düğmesini seçin. **1453 öncesi ve sonrası** görünümünde ayırıcı çizgiyi kaydırarak 1452 ile 1600’ü karşılaştırın. Ardından **Osmanlı ve bugün** seçeneğine geçin. Aynı kıyı şeridinde hangi yapıların ve köprülerin belirdiğine bakın.
+**İstanbul 360°** içinde **Süleymaniye** düğmesini seçin. **1453 öncesi ve sonrası** görünümünde ayırıcı çizgiyi kaydırarak 1452 ile 1600’ü karşılaştırın. Ardından **Osmanlı ve bugün** seçeneğine geçin. Aynı kıyı şeridinde hangi yapıların ve köprülerin belirdiğine bakın.
 
 ### 2. Bir kanunu kendi sayfasından okuyun
 
-[Dijital devlet arşivinde](http://127.0.0.1:4173/?bolum=records) **Cumhuriyet’in kuruluşu** kategorisini seçin. [1923 tarihli metinde](http://127.0.0.1:4173/?bolum=records&belge=law) “Türkiye Devletinin şekli Hükümeti, Cumhuriyettir” ifadesini büyüteçle bulun. Satır açıklamalarını izleyerek 1921 metninden hangi ifadelerin korunduğunu inceleyin.
+**Dijital devlet arşivinde** **Cumhuriyet’in kuruluşu** kategorisini seçin. **1923 tarihli metinde** “Türkiye Devletinin şekli Hükümeti, Cumhuriyettir” ifadesini büyüteçle bulun. Satır açıklamalarını izleyerek 1921 metninden hangi ifadelerin korunduğunu inceleyin.
 
 ### 3. Atatürk’ün hayatını belgelerle izleyin
 
-[Selânik’te bir çocuk](http://127.0.0.1:4173/?bolum=ataturk&konu=hayati&yazi=selanik) yazısında **Dinle** düğmesini deneyin. [Haritada](http://127.0.0.1:4173/?bolum=ataturk&konu=rota) 16 durak arasında ilerleyin. Son olarak [Soyadı Kanunu’nu](http://127.0.0.1:4173/?bolum=ataturk&konu=belgeler&sayfa=5) açıp **İki kanunu karşılaştır** düğmesiyle Haziran ve Kasım 1934’te kabul edilen iki ayrı kanunu yan yana okuyun.
+**Selânik’te bir çocuk** yazısında **Dinle** düğmesini deneyin. **Haritada** 16 durak arasında ilerleyin. Son olarak **Soyadı Kanunu’nu** açıp **İki kanunu karşılaştır** düğmesiyle Haziran ve Kasım 1934’te kabul edilen iki ayrı kanunu yan yana okuyun.
 
 Atatürk koleksiyonunda 26 yazı, 20 tarihî fotoğraf ve 11 belge kaydı bulunur. Hayatı bölümünün ilk üç Türkçe yazısı ElevenLabs ile önceden seslendirildi. Diğer yazılarda sesli okuma, tarayıcının ve cihazın sunduğu seslere bağlıdır. Piyano eşliğinin ses düzeyini ayrıca ayarlayabilirsiniz.
 
@@ -50,25 +38,16 @@ Atatürk koleksiyonunda 26 yazı, 20 tarihî fotoğraf ve 11 belge kaydı bulunu
 
 | Bölüm | Neler yapabilirsiniz? |
 | --- | --- |
-| [Tarih şeridi](http://127.0.0.1:4173/?bolum=chrono) ve [Padişahlar](http://127.0.0.1:4173/?bolum=rulers) | 1299–1938 arasındaki 215 olayı dönemlere göre süzün. 36 padişahın icraatlarını ilgili olaylarla birlikte okuyun. |
-| [Sanal müze](http://127.0.0.1:4173/?bolum=hall) | Sergi salonlarında gezin, İznik testisi gibi eserleri üç boyutlu inceleyin ve sesli rehberi dinleyin. |
-| [Dijital devlet arşivi](http://127.0.0.1:4173/?bolum=records) | 49 kayıt içinde diplomatik yazışmaları, antlaşmaları, basılı eserleri ve eski şehir fotoğraflarını araştırın. |
-| [Osmanlıca atölyesi](http://127.0.0.1:4173/?bolum=script) | Harflerin başta, ortada ve sonda aldığı biçimleri öğrenin. Sözlük ve okuma alıştırmalarıyla pratik yapın. |
-| [Tarih kütüphanesi](http://127.0.0.1:4173/?bolum=books) | Seyahatnâme, Nutuk ve Târîh-i Naîmâ’dan seçilen metinlerde arama yapın. |
-| [Tarih oyunları](http://127.0.0.1:4173/?bolum=gamehub) | Sadrazam olarak kararlar alın, kervan ticaretini yönetin veya bir şehir kurun. |
+| **Tarih şeridi** ve **Padişahlar** | 1299–1938 arasındaki 215 olayı dönemlere göre süzün. 36 padişahın icraatlarını ilgili olaylarla birlikte okuyun. |
+| **Sanal müze** | Sergi salonlarında gezin, İznik testisi gibi eserleri üç boyutlu inceleyin ve sesli rehberi dinleyin. |
+| **Dijital devlet arşivi** | 49 kayıt içinde diplomatik yazışmaları, antlaşmaları, basılı eserleri ve eski şehir fotoğraflarını araştırın. |
+| **Osmanlıca atölyesi** | Harflerin başta, ortada ve sonda aldığı biçimleri öğrenin. Sözlük ve okuma alıştırmalarıyla pratik yapın. |
+| **Tarih kütüphanesi** | Seyahatnâme, Nutuk ve Târîh-i Naîmâ’dan seçilen metinlerde arama yapın. |
+| **Tarih oyunları** | Sadrazam olarak kararlar alın, kervan ticaretini yönetin veya bir şehir kurun. |
 
 Arayüz Türkçe ve İngilizce içerik sunar. Almanca, Arapça, Fransızca, İspanyolca ve Japonca seçeneklerinde otomatik çeviri kullanılır. Bazı metinler ve ses kayıtları özgün dilinde kalır.
 
-## Geliştirme
-
-Node.js 22 veya 24 ve npm ile depo kökünde çalışın. Statik önizleme açıksa önce `Ctrl+C` ile durdurun. İki yöntem de varsayılan olarak `4173` numaralı bağlantı noktasını kullanır.
-
-```bash
-npm ci
-npm run dev
-```
-
-`npm run dev` önce projeyi derler, ardından yerel Cloudflare Workers ortamını Wrangler ile başlatır. Farklı bir bağlantı noktası için `npm run dev -- --port 4300` kullanın.
+## Proje yapısı
 
 | Dosya veya klasör | İşlevi |
 | --- | --- |
@@ -79,20 +58,7 @@ npm run dev
 | [src/build.mjs](src/build.mjs) | Tarayıcı dosyalarını ve Worker çıktısını hazırlayan derleme adımı |
 | [src/server.mjs](src/server.mjs), [db/](db/) ve [drizzle/](drizzle/) | Profil, sıralama, karşılaşmalar ve D1 veritabanı şeması |
 
-**Bu projede `dist/` kaynak dosyaları da içerir.** Klasörü silmeyin. `npm run build`, `src/gallery.js` üzerinden `dist/museum.js` dosyasını üretir. Yayın çıktıları `dist/client/` ve `dist/server/` altına yazılır. Değişiklikleri kaynak dosyalarda yapıp yeniden derleyin.
-
-### Sunucu ve yayınlama
-
-Statik barındırma için `npm run build` sonrasında `dist/client/` içeriğini kullanın. GitHub Pages statik bölümleri sunabilir. `/api/profile`, `/api/rank` ve `/api/match` uçları için ayrıca bir Worker ve D1 veritabanı gerekir.
-
-[Wrangler yapılandırmasındaki](wrangler.jsonc) veritabanı kimliği örnektir. Yerel D1 tablolarını hazırlamak için `npm ci` sonrasında aşağıdaki komutu çalıştırın.
-
-```bash
-npx wrangler d1 migrations apply divan --local
-```
-
-> [!IMPORTANT]
-> Sunucu, kullanıcı kimliğini barındırma ortamının sağladığı `oai-authenticated-user-id` başlığından okur. Başka bir ortamda API’yi internete açmadan önce güvenilir bir kimlik doğrulama katmanı kurun. İstemciden gelen bu başlığı doğrudan kabul etmeyin. Yerel veritabanını kurmak tek başına kullanıcı oturumu oluşturmaz.
+`dist/` klasörü düzenlenebilir kaynak dosyaları da içerir. `dist/museum.js` ise `src/gallery.js` üzerinden üretilir.
 
 ## Kaynaklar ve kullanım hakları
 
