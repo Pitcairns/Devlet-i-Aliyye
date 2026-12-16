@@ -1,0 +1,31 @@
+---
+layout: null
+---
+{% comment %}
+  GitHub Pages builds from main at /. Keep dist/index.html as the single
+  application entry point and resolve its assets under the project subpath.
+{% endcomment %}
+{% capture app %}{% include_relative dist/index.html %}{% endcapture %}
+{% capture head %}<head>
+<base href="./dist/">
+<script>
+  // The base URL is for assets. SVG icons reference symbols in this page,
+  // including icons inserted later when a dialog opens.
+  (() => {
+    const page = location.href.split('#')[0];
+    const selector = 'use[href^="#"]';
+    function localIcon(icon) {
+      icon.setAttribute('href', page + icon.getAttribute('href'));
+    }
+    new MutationObserver(records => {
+      for (const record of records) {
+        for (const node of record.addedNodes) {
+          if (node.nodeType !== 1) continue;
+          if (node.matches(selector)) localIcon(node);
+          else if (node.firstElementChild) node.querySelectorAll(selector).forEach(localIcon);
+        }
+      }
+    }).observe(document.documentElement, { childList: true, subtree: true });
+  })();
+</script>{% endcapture %}
+{{ app | replace_first: '<head>', head }}
