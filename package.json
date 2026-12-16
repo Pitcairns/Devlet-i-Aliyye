@@ -1,0 +1,15 @@
+{
+  "private": true,
+  "scripts": {
+    "build": "esbuild src/gallery.js --bundle --minify --outfile=dist/museum.js && node src/build.mjs",
+    "db:generate": "drizzle-kit generate",
+    "dev": "npm run build && node src/dev.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "^0.27.0",
+    "three": "0.175.0",
+    "drizzle-kit": "0.31.10",
+    "drizzle-orm": "0.45.2",
+    "wrangler": "4.82.0"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "sections": {
+    "5f3073": "iznik",
+    "d5c9ca": "selimiye",
+    "69df75": "asariye",
+    "0d92f9": "eyup",
+    "262506": "selanik",
+    "63d469": "cesme",
+    "e7c783": "izmir",
+    "80590f": "galata",
+    "58211f": "cezve"
+  },
+  "camera": [
+    0,
+    -4,
+    1.3
+  ],
+  "targetFaces": 68000,
+  "mapSize": 1536,
+  "target": "../../dist/divan/models",
+  "controls": "orbit zoom, gallery, lightweight poster"
+}

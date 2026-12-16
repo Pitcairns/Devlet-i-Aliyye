@@ -1,0 +1,26 @@
+.bosphorus{font:400 14px/1.6 manrope,sans-serif;container-type:inline-size;color:#fff4e3;--border:#d9b67050;--gold:#eac280}
+.bosphorus :is(button,select){border-radius:4px;padding:8px 11px;font:inherit;color:inherit;min-height:39px;min-width:0;cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none;line-height:1.2}
+.bosphorus button:hover{color:var(--gold)}
+.bosphorus :is(button,select,canvas):focus-visible{outline:2px solid #fff;outline-offset:-3px}
+.bosphorus :is(.bh-top,.bh-years,.bh-adjust,.bh-locations){display:flex;align-items:center;gap:6px}
+.bosphorus .bh-top{justify-content:space-between;margin-bottom:12px}
+.bosphorus .bh-adjust select,.bosphorus .bh-sound{background:#24221c;border:1px solid var(--border);font-size:13px}
+.bosphorus .bh-years [aria-pressed=true],.bosphorus .bh-sound[aria-pressed=true]{color:#1e180e;background:var(--gold)}
+.bosphorus .bh-stage{height:clamp(345px,50svh,555px);position:relative;overflow:hidden;background:#19262c;border-radius:4px;box-shadow:0 6px 26px #0002}
+.bosphorus canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+.bosphorus canvas:active{cursor:grabbing}
+.bosphorus .bh-shade{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,transparent 42%,#0b151a30 87%,#0b151a66 104%),linear-gradient(160deg,#ffc66017,transparent 58%,#120c0314)}
+.bh-fog .bosphorus .bh-shade{background:linear-gradient(#dddfed36,transparent 65%)}
+.bosphorus :is(.bh-locations,.bh-pad,.bh-pause){position:absolute}
+.bosphorus .bh-locations{left:12px;top:12px;gap:0;overflow:hidden;background:#10181ce6;border-radius:6px;max-width:calc(100% - 24px)}
+.bosphorus .bh-locations button{font-size:13px;flex:auto;padding-inline:14px}
+.bosphorus .bh-pad{display:grid;grid-template-columns:repeat(3,41px);gap:4px;bottom:12px;left:12px;pointer-events:none}
+.bosphorus .bh-stage button:is(.bh-pause,[data-walk]){background:#11191de8;border:1px solid var(--border);width:41px;height:41px;font-size:22px;touch-action:none;pointer-events:auto}
+.bosphorus .bh-stage button:active{background:#785932}
+.bosphorus .bh-pad button:first-child{grid-column:2}
+.bosphorus .bh-pad button:nth-child(2){grid-column:1}
+.bosphorus .bh-stage button.bh-pause{right:12px;bottom:12px;border-radius:50%;font-size:17px}
+.bosphorus .bh-help{color:var(--gold);font-size:13px;text-align:center;padding:10px 0}
+.bosphorus .bh-copy h3{margin:8px 0;font:500 clamp(26px,3vw,34px)/1.07 var(--serif)}
+.bosphorus .bh-note{font-size:12px;line-height:1.6;color:#c9bba1;margin-top:8px}
+@container(max-width:720px){.bosphorus .bh-top{flex-direction:column;align-items:stretch}.bosphorus .bh-years,.bosphorus .bh-adjust{justify-content:center;gap:3px}.bosphorus .bh-years button{flex:auto;font-size:13px;padding:6px}.bosphorus .bh-adjust select{flex:auto}.bosphorus .bh-locations button{font-size:12px;padding-inline:7px}.bosphorus .bh-locations{left:7px;top:7px;max-width:calc(100% - 14px)}.bosphorus .bh-stage{height:clamp(330px,46svh,465px)}}

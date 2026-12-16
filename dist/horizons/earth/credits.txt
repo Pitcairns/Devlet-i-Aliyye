@@ -1,0 +1,7 @@
+Earth surface imagery: NASA Earth Observing System Data and Information System (EOSDIS), Global Imagery Browse Services (GIBS).
+Blue Marble Next Generation, July 2004, shaded relief and bathymetry. NASA Earth Observatory.
+Base map from the public-domain NASA imagery collection, downloaded using NASA GIBS in equirectangular projection.
+https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=BlueMarble_ShadedRelief_Bathymetry&STYLES=&SRS=EPSG:4326&BBOX=-180,-90,180,90&WIDTH=4096&HEIGHT=2048&FORMAT=image/jpeg&TIME=2004-07-01
+https://www.earthdata.nasa.gov/data/tools/gibs
+https://www.nasa.gov/nasa-brand-center/images-and-media/
+Historical labels, travel paths, and educational interpretations are independently authored. NASA does not endorse them.

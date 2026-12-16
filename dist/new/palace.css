@@ -1,0 +1,51 @@
+.dv-palace{--gold:#eac280;--rule:#eac2804a;color:#fff4e3;font:400 14px/1.55 manrope,sans-serif;container-type:inline-size}
+.dv-palace button{display:inline-flex;align-items:center;justify-content:center;line-height:1.35;color:#fbedda;font:inherit;cursor:pointer;background:none;padding:0;gap:0;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.dv-palace button[hidden]{display:none}
+.dv-palace button:focus-visible,.dv-palace canvas:focus-visible{outline:2px solid #fff;outline-offset:-3px}
+.dv-palace .pl-bar,.dv-palace .pl-rooms,.dv-palace .pl-choice,.dv-palace .pl-tools{display:flex;align-items:center}
+.dv-palace .pl-bar{gap:10px;justify-content:space-between;margin-bottom:12px}
+.dv-palace .pl-rooms{gap:25px;flex-wrap:wrap}
+.dv-palace .pl-rooms button{font:500 24px/1.15 var(--serif);border-bottom:2px solid transparent;padding:8px 0}
+.dv-palace .pl-rooms button[aria-pressed=true]{color:var(--gold);border-color:currentColor}
+.dv-palace .pl-tools{gap:8px}
+.dv-palace .pl-tools button{border:1px solid var(--rule);border-radius:50%;font:400 23px/1 Georgia,serif;width:40px;height:40px}
+.dv-palace .pl-tools .pl-vr{font:600 13px manrope,sans-serif}
+.dv-palace .pl-stage{height:clamp(315px,49svh,528px);position:relative;background:#1e1510;isolation:isolate;overflow:hidden;border-radius:4px;box-shadow:0 6px 26px #0002}
+.dv-palace .pl-stage::after{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,transparent 35%,rgba(28,16,5,.11) 70%,rgba(14,7,5,.68) 110%),linear-gradient(125deg,#58250618,transparent 58%,#16050416)}
+.dv-palace.pl-night .pl-stage::after{background:radial-gradient(ellipse at 50% 26%,#ffc36210 5%,transparent 43%,#060b22bb 100%)}
+.dv-palace canvas{width:100%;height:100%;display:block;touch-action:none;cursor:grab;outline-offset:-3px}
+.dv-palace canvas:active{cursor:grabbing}
+.dv-palace .pl-pins{position:absolute;inset:0;pointer-events:none;z-index:1}
+.dv-palace .pl-pins button{position:absolute;pointer-events:auto;background:#18150ee6;border:1px solid #ffe3b1;border-radius:50%;transform:translate(-50%,-50%);height:34px;width:34px;box-shadow:0 0 0 5px #ffe4a536,0 4px 12px #10090699;font:600 14px manrope,sans-serif}
+.dv-palace .pl-pad{display:grid;grid-template-columns:repeat(3,40px);gap:3px;position:absolute;bottom:15px;left:15px;z-index:2;user-select:none;-webkit-user-select:none}
+.dv-palace .pl-pad button{height:40px;border-radius:50%;border:1px solid #ffe3b18a;background:#191710dc;touch-action:none;font-size:19px}
+.dv-palace .pl-w{grid-column:2}
+.dv-palace .pl-a{grid-column:1}
+.dv-palace .pl-choice{gap:6px;flex-wrap:wrap;justify-content:center;margin:15px 0 10px}
+.dv-palace .pl-choice button{border-radius:26px;border:1px solid var(--rule);font-size:13px;font-weight:600;min-height:34px;padding:5px 16px}
+.dv-palace .pl-choice button[aria-pressed=true],.dv-palace .pl-pins button[aria-pressed=true],.dv-palace button.pl-held{color:#21150c;background:#f1ce93}
+.dv-palace button:hover{color:var(--gold)}
+.dv-palace .pl-pad button:hover,.dv-palace .pl-tools button:hover,.dv-palace .pl-pins button:hover{color:#fff;background:#735022}
+.dv-palace .pl-description,.dv-palace .pl-foot{max-width:820px;text-align:center;margin:8px auto;text-wrap:pretty}
+.dv-palace .pl-description{font-size:15px}
+.dv-palace .pl-foot{color:#c6baaa;font-size:12px}
+.dv-palace .pl-status:not(:empty){position:absolute;bottom:12px;right:12px;padding:8px 12px;background:#1d120d;z-index:3}
+@container(max-width:620px){
+ .dv-palace .pl-stage{height:clamp(285px,44svh,412px)}
+ .dv-palace .pl-rooms{gap:14px}
+ .dv-palace .pl-rooms button{font-size:20px}
+ .dv-palace .pl-tools{gap:4px}
+ .dv-palace .pl-tools button{width:34px;height:34px;font-size:20px}
+ .dv-palace .pl-choice button{font-size:12px;padding:5px 10px}
+ .dv-palace .pl-description{font-size:14px}
+ .dv-palace .pl-pad{left:10px;bottom:10px;grid-template-columns:repeat(3,36px)}
+ .dv-palace .pl-pad button{height:36px}
+ .dv-palace .pl-pins button{width:31px;height:31px}
+}
+@container(max-width:390px){
+ .dv-palace .pl-rooms{gap:9px}
+ .dv-palace .pl-rooms button{font-size:18px}
+ .dv-palace .pl-bar{flex-wrap:wrap}
+ .dv-palace .pl-tools{margin-left:auto}
+}
+.dv-palace canvas.pl-atmosphere{position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;touch-action:auto}

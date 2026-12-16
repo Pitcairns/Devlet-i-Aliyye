@@ -1,0 +1,32 @@
+{
+  "mezar": {
+    "name": "Tarihi Mezar Taşı, Historical Gravestone",
+    "by": "Cengiz ERDOGAN",
+    "url": "https://sketchfab.com/models/73234c553cf14deea4f470cd974cc048",
+    "license": "CC BY 4.0",
+    "source": "https://huggingface.co/datasets/allenai/objaverse/resolve/main/glbs/000-133/73234c553cf14deea4f470cd974cc048.glb",
+    "bytes": 564576,
+    "original": 17076564,
+    "triangles": 55995
+  },
+  "sikke": {
+    "name": "Silver Coin",
+    "by": "bilgehan.korkmaz",
+    "url": "https://sketchfab.com/models/11eab0847a14420cb8e9579b1538e75e",
+    "license": "CC BY 4.0",
+    "source": "https://huggingface.co/datasets/allenai/objaverse/resolve/main/glbs/000-085/11eab0847a14420cb8e9579b1538e75e.glb",
+    "bytes": 182480,
+    "original": 1367432,
+    "triangles": 96
+  },
+  "firin": {
+    "name": "Tile Oven (Bursa - İznik - Turkey)",
+    "by": "aysenur",
+    "url": "https://sketchfab.com/models/aeaeb93db5344cac81d249cebcce34dd",
+    "license": "CC BY 4.0",
+    "source": "https://huggingface.co/datasets/allenai/objaverse/resolve/main/glbs/000-049/aeaeb93db5344cac81d249cebcce34dd.glb",
+    "bytes": 1164192,
+    "original": 46558160,
+    "triangles": 55994
+  }
+}

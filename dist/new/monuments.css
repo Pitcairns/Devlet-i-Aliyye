@@ -1,0 +1,34 @@
+.mn-view{--mn:#eac280;--edge:#dbb57842;color:#f8eddc;font:400 14px/1.6 manrope,sans-serif}
+.mn-view nav,.mn-view .mn-bottom{position:static;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px;padding:0;background:none;margin:0 0 15px}
+.mn-view button{border:1px solid var(--edge);background:#161510;color:#f2dec1;padding:9px 13px;font-size:13px;border-radius:4px;line-height:1.55;display:inline-flex;align-items:center;justify-content:center}
+.mn-view button:is(:hover,[aria-pressed=true]){color:#1b1710;background:var(--mn)}
+.mn-view .mn-figure{height:clamp(300px,44vh,540px);position:relative;background:radial-gradient(ellipse at 50% 70%,#524639,#25221f 46%,#141411 88%);overflow:hidden;border:1px solid var(--edge)}
+.mn-view canvas{display:block;position:static;cursor:grab;touch-action:none;width:100%;height:100%;filter:drop-shadow(0 11px 9px #0007)}
+.mn-view canvas:active{cursor:grabbing}
+.mn-view .mn-tools{position:absolute;right:9px;top:9px;display:grid;gap:5px}
+.mn-view .mn-tools button{padding:0;width:38px;height:38px;font-size:20px}
+.mn-view small{font-size:11px;color:#c6bbac;display:block}
+.mn-view .mn-figure small{position:absolute;bottom:8px;left:12px;pointer-events:none;color:#f5e0bb;text-shadow:0 1px 5px #000}
+.mn-view .mn-bottom{margin:12px 0;gap:16px;justify-content:flex-start}
+.mn-view label{display:flex;align-items:center;gap:14px;flex:1;min-width:170px;font-size:13px;white-space:nowrap}
+.mn-view input{accent-color:var(--mn);flex:1;min-width:60px;height:32px;cursor:pointer}
+.mn-view output{font-size:13px;color:var(--mn);min-width:115px}
+.mn-view article{margin:0 0 12px}
+.mn-view article b{color:var(--mn);font:500 26px/1.25 var(--serif)}
+.mn-view article p{margin:6px 0;font:400 14px/1.65 manrope,sans-serif;max-width:90ch}
+@media(max-width:700px){.mn-view nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;margin-bottom:8px}.mn-view nav button{padding:7px 3px;font-size:12px;height:100%}.mn-view .mn-bottom{gap:7px;justify-content:space-between}.mn-view .mn-bottom label{order:1;flex:1 0 100%}.mn-view .mn-tools{display:flex}.mn-view .mn-tools button{height:32px;width:32px}.mn-view .mn-figure{height:320px}.mn-view .mn-figure canvas{height:calc(100% - 34px);margin-top:32px}}
+.mn-view [hidden]{display:none!important}
+.mn-view .mn-figure{isolation:isolate;background:radial-gradient(ellipse at 34% 16%,#c696552a,transparent 58%),radial-gradient(ellipse at 50% 65%,#62503c 0%,#362f29 31%,#1e1d1b 66%,#101214);box-shadow:inset 0 0 90px #0708024d}
+.mn-view .mn-figure:before{content:'';position:absolute;inset:0;pointer-events:none;z-index:-1;background:repeating-linear-gradient(30deg,#eac2800d 0 1px,transparent 1px 31px),repeating-linear-gradient(-30deg,#eac2800d 0 1px,transparent 1px 31px);mask-image:linear-gradient(to top,#000,transparent 56%)}
+.mn-view .mn-figure:after{content:'';position:absolute;left:20%;width:60%;height:13%;bottom:4%;z-index:-1;pointer-events:none;background:radial-gradient(ellipse,#080504a3,transparent 66%)}
+.mn-view .mn-split>canvas:first-child{clip-path:inset(0 0 0 var(--divide))}
+.mn-view canvas.mn-past{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--divide)) 0 0);pointer-events:none}
+.mn-view .mn-rule{position:absolute;left:var(--divide);top:0;bottom:0;width:30px;transform:translateX(-50%);background:linear-gradient(90deg,transparent 14px,var(--mn) 14px 16px,transparent 16px);display:flex;align-items:center;justify-content:center;cursor:ew-resize;touch-action:none;user-select:none}
+.mn-view .mn-rule span{border:1px solid var(--mn);border-radius:50%;min-width:32px;text-align:center;line-height:30px;background:#1a1713;color:var(--mn);font-size:18px}
+.mn-view .mn-pair{margin:0 0 8px;color:var(--mn)}
+.mn-view .mn-pair label{width:100%;gap:8px}
+.mn-view .mn-pair input{min-width:25px;width:0;flex:1}
+.mn-view .mn-pair span{font-size:12px}
+.mn-view .mn-tools{z-index:2}
+.mn-view .mn-bottom{gap:9px}
+@media(max-width:700px){.mn-view .mn-bottom label{order:2}.mn-view .mn-bottom button{font-size:12px;padding:8px 10px}.mn-view .mn-pair span{font-size:11px}}

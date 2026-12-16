@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devlet-i Aliyye — Osmanlı’dan Cumhuriyet’e</title>
+<meta name="description" content="1299’dan 1938’e Osmanlı ve Cumhuriyet tarihini 36 padişah, tarihî haritalar, İstanbul panoramaları, sesli sahneler ve 3D müzeyle keşfedin.">
+<link rel="icon" href="tugra.svg"><link rel="preload" as="image" media="(min-aspect-ratio: 1/1)" href="rider.webp">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="features.css"><link rel="stylesheet" href="maps/map.css"><link rel="stylesheet" href="city/city.css">
+<link rel="stylesheet" href="new/paths.css"><link rel="stylesheet" href="new/script.css">
+<link rel="stylesheet" href="new/palace.css"><link rel="stylesheet" href="new/monuments.css">
+<link rel="stylesheet" href="horizons/globe.css"><link rel="stylesheet" href="horizons/istanbul.css"><link rel="stylesheet" href="horizons/horizon.css">
+<link rel="stylesheet" href="new/music.css">
+<link rel="stylesheet" href="divan/rooms.css">
+<link rel="stylesheet" href="edition.css">
+<link rel="stylesheet" href="games.css">
+<link rel="stylesheet" href="inside/read.css">
+<link rel="stylesheet" href="ata/exhibit.css">
+</head>
+<body>
+<svg style="position:absolute;width:0;height:0" aria-hidden="true"><defs>
+<symbol id="compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m17 7-3 7-7 3 3-7zM10 10l4 4"/></symbol>
+<symbol id="box" viewBox="0 0 24 24"><path d="M12 1.6 21.3 7v10L12 22.4 2.7 17V7zM3 7l9 5.3L21 7m-9 5.3v10"/></symbol>
+<symbol id="next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></symbol>
+<symbol id="menu" viewBox="0 0 24 24"><path d="M1 6h22M1 12h22M7 18h16"/></symbol>
+</defs></svg>
+<div class="stops" aria-hidden="true"><div id="giris"></div><div id="kronoloji"></div><div id="padisahlar"></div><div id="kultur"></div><div id="milli-mucadele"></div><div id="ataturk"></div><div id="istanbul"></div><div id="muze"></div></div>
+<main id="atlas">
+<div class="landscapes" aria-hidden="true">
+<div class="scene sky"><picture><source media="(max-aspect-ratio:1/1)" srcset="phone.webp"><img id="rider" fetchpriority="high" src="rider.webp" alt=""></picture><canvas id="sun"></canvas></div>
+<div class="scene coast"><img src="sea.webp" alt=""></div>
+<div class="scene court"><img src="payitaht.webp" alt=""></div>
+<div class="scene studio"><img src="tile.webp" alt=""></div>
+<div class="scene republic"><img src="meclis.webp" alt=""></div>
+<div class="scene founder"><img src="ata/0-2.webp" alt="" width="1232" height="1640" decoding="async"></div>
+<div class="scene goldenhorn"><img src="horizons/street.webp" alt=""></div><div class="scene gallery"><canvas id="preview"></canvas></div>
+</div>
+<div class="guides" aria-hidden="true"><i></i><i></i></div>
+<header>
+<button class="home" data-skip="0" aria-label="Başa dön"><img src="tugra.svg" alt=""><span>Devlet-i Aliyye</span></button>
+<div class="tools"><button id="atelier" data-go="script">Osmanlıca</button><button id="music" data-go="music" aria-label="Müzik" title="Mehter Marşları"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17V5l12-2v12M9 9l12-2"/><ellipse cx="6" cy="17.5" rx="3" ry="2.5"/><ellipse cx="18" cy="15.5" rx="3" ry="2.5"/></svg><span>Müzik</span></button><button id="today" data-go="today"></button><a id="language" href="?lang=en" lang="en" aria-label="English">EN</a><button class="menu" aria-label="Keşfet" data-go="menu"><span class="squares"></span>Keşfet</button><button class="visit" data-go="hall">3D Müze <svg><use href="#box"/></svg></button></div>
+</header>
+<nav class="chapternav" aria-label="Bölümler"></nav>
+<div class="story" aria-live="polite">
+<section class="copy current">
+<div class="period">1299 <i></i> 1922</div>
+<h1>Osmanlı<br><em>İmparatorluğu</em></h1>
+<div class="launch"><button class="open" data-go="menu">Keşfe başla<svg><use href="#compass"/></svg></button><button class="listen-now" data-go="cinema"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M10 8l6 4-6 4z" fill="currentColor"/></svg>Tarihi dinle</button></div>
+</section>
+<section class="copy" inert>
+<div class="period">1299 <i></i> 1938</div>
+<h2>Kronoloji</h2>
+<p>Osmanlı’dan Cumhuriyet’e yedi dönemi ve 180 olayı keşfedin.</p>
+<button class="open" data-go="chrono">Tarih şeridi<svg><use href="#compass"/></svg></button>
+</section>
+<section class="copy" inert>
+<div class="period">Hanedan</div><h2>Padişahlar</h2>
+<p>Osman Gazi’den Vahdeddin’e 36 padişahın kararları ve dönemleri.</p>
+<button class="open" data-go="rulers">Padişahları tanı<svg><use href="#compass"/></svg></button>
+</section>
+<section class="copy" inert>
+<div class="period">Gelenekler</div><h2>Kültür <em>ve Sanat</em></h2>
+<p>İznik’in çini atölyelerinden Sinan’ın kubbelerine uzanan bir yolculuk.</p>
+<button class="open" data-go="culture">Sanatları keşfet<svg><use href="#compass"/></svg></button>
+</section>
+<section class="copy" inert>
+<div class="period">1918 <i></i> 1923</div>
+<h2>Millî <em>Mücadele</em></h2>
+<p>Mondros’tan Cumhuriyet’e, bağımsızlığa giden yolu açan kararlar ve insanlar.</p>
+<div class="independence"><button class="open" data-go="independence">42 olay<svg><use href="#compass"/></svg></button><button class="figures" data-go="people">12 kişi</button></div>
+</section>
+<section class="copy founder-copy" inert>
+<div class="period">1881 <i></i> 1938</div>
+<h2>Mustafa Kemal <em>Atatürk</em></h2>
+<p>Cumhuriyet’in kurucusunu kendi sözleri ve dönemin fotoğraflarıyla tanıyın.</p>
+<button class="open mk-front" data-go="ataturk" aria-haspopup="dialog">Hayatını keşfet<svg><use href="#compass"/></svg></button>
+</section>
+<section class="copy istanbul-copy" inert>
+<div class="period">1452 <i></i> 2026</div>
+<h2>Yaşayan <em>İstanbul</em></h2>
+<p>Haliç kıyısında yürüyün. Altı dönemin aynı sokağı nasıl değiştirdiğini görün.</p>
+<div class="independence"><button class="open" data-go="istanbul">Sokağa çık<svg><use href="#compass"/></svg></button><button class="figures" data-go="globe">Dünya küresi</button></div>
+</section>
+<section class="copy" inert>
+<div class="period">22 eser <i></i> Sesli rehber</div>
+<h2>3D Müze</h2>
+<p>Bir sikkeyi çevirin, bir fermanı açın, Süleymaniye’ye yukarıdan bakın.</p>
+<button class="open" data-go="hall">Müzeye gir<svg><use href="#box"/></svg></button>
+</section>
+</div>
+<footer>
+<div class="pager"><button class="prev" aria-label="Önceki bölüm"><svg><use href="#next"/></svg></button><span id="num">01</span><span class="meter"><i></i></span><span id="chapterCount">08</span><button class="next" aria-label="Sonraki bölüm"><svg><use href="#next"/></svg></button></div>
+<button id="scroll"><i></i><span>Kaydır</span></button>
+<div class="footer-audio"><button id="sound" aria-label="Ceddin Deden’i çal" aria-pressed="false"><span class="bars"><i></i><i></i><i></i><i></i><i></i></span><span id="soundText">Ses Kapalı</span></button>
+<label class="sound-choice"><svg aria-hidden="true"><use href="#next"/></svg>
+<select id="soundSource" aria-label="Ses seçimi" title="Ses seçimi">
+<option value="march">Ceddin Deden</option><option value="ambience">Ortam sesi</option>
+</select></label></div>
+</footer>
+</main>
+<dialog aria-labelledby="heading"><button id="savePlace" class="round" hidden></button><button class="round exit" aria-label="Kapat"><svg><use href="#close"/></svg></button><div id="view"></div></dialog>
+<audio id="march" src="sounds/ceddin-deden.mp3" preload="none" loop></audio>
+<script src="language.js"></script><script src="museum.js"></script><script src="hanedan.js"></script><script src="national.js"></script><script src="app.js"></script><script src="translations.js"></script><script src="new/chronicles.js"></script><script src="history.js"></script>
+<script src="documents/data.js"></script><script src="reel.js"></script><script src="masters.js"></script>
+<script src="maps/map.js"></script><script src="city/city.js"></script><script src="features.js"></script><script src="quiz.js"></script>
+<script src="new/script.js"></script>
+<script src="new/exhibits.js"></script><script src="new/council.js"></script><script src="new/guide.js"></script>
+<script src="new/reading.js"></script><script src="horizons/private.js"></script><script src="horizons/lives/data.js"></script>
+<script src="horizons/collections.js"></script><script src="horizons/family.js"></script><script src="horizons/study.js"></script>
+<script src="new/music.js"></script>
+<script src="divan/credits.js"></script>
+<script src="divan/gazette.js"></script>
+<script src="divan/rooms.js"></script>
+<script src="divan/cues.js"></script>
+<script src="divan/prices.js"></script>
+<script src="divan/pages.js"></script>
+<script src="divan/musicroom.js"></script>
+<script src="documents/collection.js"></script>
+<script src="worlds/pairs.js"></script>
+<script src="games.js"></script>
+<script src="inside/sources.js"></script><script src="inside/archive.js"></script><script src="inside/daily.js"></script>
+<script src="ata/sources.js"></script><script src="ata/refs.js"></script><script src="ata/topics.js"></script><script src="ata/reader.js"></script><script src="ata/exhibit.js"></script>
+<script src="new/paths.js"></script>
+<script src="divan/lang.js"></script>
+</body></html>

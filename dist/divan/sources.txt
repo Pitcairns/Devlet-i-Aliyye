@@ -1,0 +1,39 @@
+Sanal müze · Museum halls
+Model kimlikleri, üreticiler ve asıl bağlantılar için models/credits.json dosyasına bakın.
+Attribution and original works are listed in models/credits.json.
+All nine models are CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+Source GLBs from the public Objaverse 1.0 collection, originally published on Sketchfab.
+https://huggingface.co/datasets/allenai/objaverse
+Modifications include normalization of size and orientation, triangle reduction for complex meshes,
+meshoptimizer compression and WebP textures. Preview images rendered from the models in Blender 4.3.2.
+Street layouts, building steps and exhibition rooms are illustrative. A scan of a miniature is not a survey of the original building.
+Software license for the embedded meshoptimizer decoder (2016–2022, Arseny Kapoulkine) in meshoptimizer.txt.
+Voice credits in the site's Sources section. Guide narration is synthesized with Piper.
+
+Text editions
+Evliya Çelebi, Narrative of Travels, I and II. Translated by Joseph von Hammer.
+https://www.gutenberg.org/ebooks/53597
+https://www.gutenberg.org/ebooks/54255
+Mustafa Naîmâ, Annals of the Turkish Empire. Translated by Charles Fraser.
+https://www.gutenberg.org/ebooks/60151
+Public domain editions repaginated for mobile reading. The quotations in Turkish are translations from the English edition.
+Mustafa Kemal Atatürk, Nutuk, 1927. Chapter I, first 16 sections as transcribed by Vikikaynak contributors.
+https://tr.wikisource.org/wiki/Nutuk/1._bölüm
+Text reformatted and repaginated under CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+
+Economy
+Şevket Pamuk and Leticia Arroyo Abad. Istanbul, 1469–1914. Global Price and Income History Group.
+https://gpih.ucdavis.edu/files/Istanbul_1469-1914.xls
+Local units, selected years with both wages and mutton and butter prices. Basket weights and gold rate are educational choices.
+Hatice Gökçen Özkaya, ITU A|Z 16(3), 2019, pp. 37–47. Rumeli court register 139.
+https://www.az.itu.edu.tr/jfa/article/download/179/184/258
+
+Court music
+M. Kemal Karaosmanoğlu, SymbTr, mirrored by the Music Technology Group at Universitat Pompeu Fabra.
+https://github.com/MTG/SymbTr
+Extracts adapt the first 40 timed symbols of the three linked scores, with 53 divisions per octave and synthesized timbres.
+These excerpts and their musical adaptations are CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+For non-commercial use only.
+
+Interface translations in German, Arabic, Spanish, French and Japanese use local Argos Open Tech models from English.
+Some source language text remains. These translations are preliminary.

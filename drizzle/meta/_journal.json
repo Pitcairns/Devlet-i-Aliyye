@@ -1,0 +1,20 @@
+{
+  "version": "7",
+  "dialect": "sqlite",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "6",
+      "when": 1797268975065,
+      "tag": "0000_cheerful_the_santerians",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1797376641095,
+      "tag": "0001_pretty_sharon_ventura",
+      "breakpoints": true
+    }
+  ]
+}

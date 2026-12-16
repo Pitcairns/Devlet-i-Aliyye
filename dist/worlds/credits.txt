@@ -1,0 +1,85 @@
+Devlet-i Aliyye • 3B dünyalar / 3D worlds
+
+Anadolu ve çevresi / Anatolia and surroundings
+Mapzen Terrain Tiles, Terrarium z6, x36–40 y23–25 (AWS Registry of Open Data)
+https://registry.opendata.aws/terrain-tiles/
+https://github.com/tilezen/joerd/blob/master/docs/attribution.md
+https://s3.amazonaws.com/elevation-tiles-prod/terrarium/6/38/24.png
+Europe terrain data produced using Copernicus data and information funded by the European Union - EU-DEM layers.
+Global ETOPO1 terrain data U.S. National Oceanic and Atmospheric Administration.
+Global GMTED2010 and SRTM terrain data courtesy of the U.S. Geological Survey.
+Land and lake contours: Natural Earth 1:10m, public domain
+https://www.naturalearthdata.com/about/terms-of-use/
+https://github.com/nvkelso/natural-earth-vector/tree/master/geojson
+Yeniden örneklenmiş ve renklendirilmiş arazi. 25–45,5° D, 35,3–42,8° K. Dikey ölçek değişkendir.
+Resampled and shaded. 961 × 449 samples in metres, 16-bit little endian. Not a survey or navigation chart.
+
+Çarşı / Market · Poly Haven · CC0 1.0 · https://polyhaven.com/license
+Kuutti Siitonen — https://polyhaven.com/a/wicker_basket_01
+Kuutti Siitonen — https://polyhaven.com/a/jug_01
+Oliver Harries — https://polyhaven.com/a/food_pomegranate_01
+GLB, Meshopt, WebP. Temsilî sahne nesneleri / Illustrative props.
+Saray ve İstanbul / Palace and Istanbul
+../horizons/palace/credits.txt · Poly Haven, The Metropolitan Museum of Art · CC0
+../horizons/bosphorus/credits.txt · Poly Haven · CC0
+3B mimari, hareket ve gemiler site için tasarlanmış temsili yorumlardır.
+The architecture, movement and vessels are original illustrative reconstructions.
+https://en.wikipedia.org/wiki/Bosporus
+https://en.wikipedia.org/wiki/Rumelihisar%C4%B1
+https://en.wikipedia.org/wiki/Topkap%C4%B1_Palace
+
+Fotoğraflar / Photographs • Wikimedia Commons
+Her fotoğraf kendi lisansını korur. WebP biçimine dönüştürüldü ve boyutu küçültüldü. Kaynak bağlantısı özgün çalışmaya gider.
+Each photo was converted to WebP and resized for display. Each retains the licence stated below. Source links lead to the originals.
+
+photo0.webp · Nilüfer Çayı ve Hüdavendigâr Parkı · Metuboy (2022)
+https://commons.wikimedia.org/wiki/File:Bursa_image.jpg
+CC BY-SA 4.0 · https://creativecommons.org/licenses/by-sa/4.0/
+
+photo1.webp · Selimiye’den Üç Şerefeli Cami’ye bakış · Ggia (2012)
+https://commons.wikimedia.org/wiki/File:Edirne_view_%C3%9C%C3%A7_%C5%9Eerefeli_Mosque.jpg
+CC BY-SA 3.0 · https://creativecommons.org/licenses/by-sa/3.0/
+
+photo2.webp · Selanik sahil şeridi · G Da (2014)
+https://commons.wikimedia.org/wiki/File:Thessaloniki_waterfront_-_Greece_-_panoramio.jpg
+CC BY-SA 3.0 · https://creativecommons.org/licenses/by-sa/3.0/
+
+photo3.webp · Doğudan Saraybosna vadisi · Julian Nyča (2015)
+https://commons.wikimedia.org/wiki/File:Sarajevo_City_Panorama.JPG
+CC BY-SA 4.0 · https://creativecommons.org/licenses/by-sa/4.0/
+
+photo4.webp · Azm Sarayı kabul salonu cephesi · Dosseman (2008)
+https://commons.wikimedia.org/wiki/File:Damascus_Azem_Palace_reception_hall_(qa'a)_5104.jpg
+CC BY-SA 4.0 · https://creativecommons.org/licenses/by-sa/4.0/
+
+photo5.webp · Nil üzerinde Kasrü’n-Nil Köprüsü · سها القاضي (2023)
+https://commons.wikimedia.org/wiki/File:Cairo%E2%80%99s_Qasr_El_Nil_Bridge.jpg
+CC0 1.0 · https://creativecommons.org/publicdomain/zero/1.0/
+
+photo6.webp · Kudüs, Eski Şehir · AVRAHAM GRAICER (2014)
+https://commons.wikimedia.org/wiki/File:THE_OLD_CITY_JERUSALEM.JPG
+CC BY-SA 4.0 · https://creativecommons.org/licenses/by-sa/4.0/
+
+photo7.webp · Alsancak kıyıları · A.Savin (2020)
+https://commons.wikimedia.org/wiki/File:A_panoramic_view_of_the_Alsancak_quarter_in_Izmir.jpg
+Free Art License · https://artlibre.org/licence/lal/en/
+
+photo8.webp · Cumhuriyet Müzesi · İkinci Meclis · A.Savin (2021)
+https://commons.wikimedia.org/wiki/File:Ankara_asv2021-10_img71_Republic_Museum.jpg
+Free Art License · https://artlibre.org/licence/lal/en/
+
+photo9.webp · İstiklâl Caddesi · Antimuonium (2023)
+https://commons.wikimedia.org/wiki/File:Istanbul,_%C4%B0stikl%C3%A2l_Caddesi,_2023.jpg
+CC BY-SA 4.0 · https://creativecommons.org/licenses/by-sa/4.0/
+
+photo10.webp · III. Murad Has Odası’nın çeşmesi · Myrabella (2012)
+https://commons.wikimedia.org/wiki/File:Fontaine_chambre_Murad_III_harem_palais_Topkapi.jpg
+CC BY-SA 3.0 · https://creativecommons.org/licenses/by-sa/3.0/
+
+photo11.webp · Kubbealtı’nın revakı · Shoakat hossain (2017)
+https://commons.wikimedia.org/wiki/File:Exterior_of_the_Imperial_Council_(Topkapi_Palace).jpg
+CC BY-SA 4.0 · https://creativecommons.org/licenses/by-sa/4.0/
+
+photo12.webp · Arz Odası’nın dış cephesi · Mark Ahsmann (2013)
+https://commons.wikimedia.org/wiki/File:20131204_Istanbul_085.jpg
+CC BY-SA 3.0 · https://creativecommons.org/licenses/by-sa/3.0/

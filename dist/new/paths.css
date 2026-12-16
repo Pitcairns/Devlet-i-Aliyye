@@ -1,0 +1,123 @@
+#savePlace[hidden]{display:none}
+#savePlace{position:absolute;z-index:12;right:64px;top:16px;background:#14120f;font-size:23px;width:40px;height:40px}
+dialog:has(#savePlace:not([hidden])) .toolbar{padding-right:122px}
+dialog:has(#savePlace:not([hidden])) .exhibit article{padding-top:76px}
+#today{white-space:nowrap;letter-spacing:.1em}
+#today:hover{text-decoration:underline;text-underline-offset:5px}
+#notebook{margin-left:auto;border:0;padding:0}
+.link-palace{--poster:url(room.webp)}.link-republic{--poster:url(ankara.webp)}.link-guide{--poster:url(ink.webp)}
+.spotlight button:before{background:linear-gradient(transparent 8%,#090806f2 100%),var(--poster) center/cover}
+.trail-tabs,.hours,.answer-tools,.prompts{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.trail-tabs{justify-content:center;gap:12px;padding:12px 0}
+.f-menu .trail-tabs{border-bottom:1px solid var(--line);margin-top:8px}
+.trail-tabs button,.hours button,.prompts button{padding:10px 15px;font-size:.88rem;color:#d7cab9;border:1px solid transparent;border-radius:22px}
+.trail-tabs [aria-pressed=true],.hours [aria-pressed=true],.prompts button:hover{border-color:var(--line);color:var(--accent);background:#d7ae5e14}
+.trail-title{letter-spacing:.16em;font-size:.77rem;color:var(--accent);margin-top:24px;text-transform:uppercase}
+#trails .directory{margin-top:14px}
+#trails .directory button{font-size:clamp(23px,2.1vw,30px)}
+#trails .directory button:hover{color:var(--accent)}
+.feature input:not([type=range],[type=checkbox]){background:#12110f;color:#f7ecd9;border:var(--edge-line);font:inherit;padding:12px 14px;min-width:0;border-radius:3px}
+.feature input[type=checkbox]{accent-color:var(--accent);width:18px;height:18px;vertical-align:middle}
+.journal,.life-content,.council{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,60px);padding-top:28px}
+.journal h4,.council h4{margin-top:20px}
+.journal .row{font-size:24px}
+.journal .row span{white-space:nowrap}
+.journal small,.chart small{display:block;line-height:1.55;margin-block:15px}
+.journal label{display:block;margin-block:20px;line-height:1.65}
+.journal label:first-child input{display:block;width:100%;margin-top:6px}
+.journal section+section{padding-left:6%;border-left:var(--edge-line)}
+.trail-line{display:flex;gap:14px;justify-content:space-between;font-size:1rem;margin-top:12px}
+.trail-line b{color:var(--accent);font-weight:600}
+.journal progress,.civic progress{display:block;accent-color:var(--accent);height:6px;width:100%;margin:12px 0 25px}
+.f-world .feature-body{text-align:center;background:radial-gradient(ellipse at center,#4a3424,#131311)}
+.volume{display:flex;max-width:970px;margin:12px auto 28px;border:6px solid #633521;border-radius:10px;box-shadow:0 6px #b3976c,0 11px #53311c,0 25px 48px #08050199;perspective:1200px;background:#e4c898;color:#3b2013}
+.volume article{flex:1 1 50%;min-width:0;display:flex;flex-direction:column;justify-content:center;min-height:clamp(330px,49svh,490px);align-items:center;padding:clamp(24px,4vw,62px) 5%;outline:1px solid #a173447d;outline-offset:-14px;background:linear-gradient(90deg,#cbb186,#f9e9c7 12%,#f2dfb6 89%,#b4a07a 99%,#7e613f);transform-origin:right}
+.volume article+article{background:linear-gradient(90deg,#8e7554,#f3e0b9 10%,#f8e9c4 88%,#d1b384);transform-origin:left}
+.volume article div{font-size:clamp(11px,1vw,15px);letter-spacing:.14em;text-transform:uppercase}
+.volume strong{font:500 clamp(45px,7vw,98px)/1 var(--serif);margin:18px auto;color:#784728;font-variant-numeric:lining-nums}
+#view .volume p{color:#36211b;font:500 clamp(20px,2.15vw,32px)/1.2 var(--serif);margin-block:auto;text-wrap:pretty}
+.volume small{color:#835933;margin-top:20px}
+#folioSlider{width:85%;display:block;max-width:520px;margin:0 auto 18px;accent-color:var(--accent)}
+.day-page,.historian,.chart{max-width:840px;margin:auto}
+.day-page .shelf{margin-bottom:5px}
+#nowDay{display:block;margin:auto;color:var(--accent);font-size:.9rem;min-height:34px}
+#daylist h3{text-align:center}
+#daylist .row{font-size:clamp(21px,2.15vw,29px)}
+#worldFeed{padding:15px 0 26px}
+#daylist .kicker{margin:15px 0 26px}
+#worldFeed b{color:var(--accent)}
+#view .chart p{max-width:80ch}
+.barline{display:grid;align-items:center;text-align:left;width:100%;grid-template-columns:31% 1fr 70px;gap:10px;padding-block:12px;border-top:var(--edge-line)}
+.barline i{height:11px;width:var(--v);background:linear-gradient(90deg,#99704a,var(--accent));transform-origin:left}
+.barline b{text-align:right;font-weight:600;color:var(--accent)}
+.hours{justify-content:center;border-bottom:var(--edge-line);padding-bottom:18px}
+.life-paint{width:100%;aspect-ratio:1.5;border:var(--edge-line);background-size:202% 202%;align-self:start;outline:1px solid #eed9ac82;outline-offset:-10px}
+.life-content article,.council article{padding:10px 0}
+.council{grid-template-columns:42% 1fr;padding-top:0}
+.civic{padding:32px;min-height:60svh;display:flex;flex-direction:column;justify-content:flex-end;background:linear-gradient(transparent 10%,#101312df 52%,#0a1012),url(bursa.webp) center/cover}
+.civic .kicker{margin-top:100px;margin-bottom:16px}
+.decision{display:flex;flex-direction:column;align-items:flex-start;width:100%;text-align:left;padding-block:15px;border-top:var(--edge-line);font:500 26px/1.1 var(--serif)}
+.decision[disabled]{opacity:.5;cursor:not-allowed}
+.decision small{font:400 .85rem manrope}
+#restart{margin-top:20px}
+.historian form{display:flex;gap:10px;margin-top:26px}
+.historian form input{flex:1}
+.prompts{gap:4px;margin-block:16px}
+.prompts button{color:var(--accent);text-align:left;padding:9px 10px}
+.prompts button:disabled{opacity:.68}
+#reply{border-top:var(--edge-line);padding-top:24px}
+#reply p{font-size:1.07rem}
+#reply h3{font-size:clamp(28px,3.8vw,42px)}
+.answer-tools{gap:20px;color:var(--accent);margin-bottom:24px;font-size:.91rem}
+#reply .row{font-size:23px}
+#reply .row span{min-width:80px;text-align:right}
+#reply .kicker{line-height:1.7}
+#atlas:not(.still) .intro-ink{position:absolute;pointer-events:none;z-index:4;inset:0;background:#081c36;display:grid;align-content:center;gap:18px;text-align:center;justify-items:center;animation:open-ink 1.65s both;visibility:hidden}
+.intro-ink{display:none}
+.intro-ink img{width:clamp(80px,11vw,168px);filter:brightness(1.35)}
+.intro-ink span{font:500 clamp(34px,5vw,70px) var(--serif);color:#fff3dc}
+.intro-ink small{font-size:.78rem;letter-spacing:.34em;color:#eac280}
+@keyframes open-ink{0%{visibility:visible;opacity:1;clip-path:inset(0)}40%{opacity:1;clip-path:inset(0)}99%{visibility:visible}100%{opacity:0;clip-path:inset(0 0 100%);visibility:hidden}}
+@media(prefers-reduced-motion:no-preference){
+#atlas:not(.still) .intro-ink img{animation:mark-ink .75s both}
+#atlas:not(.still)+dialog .volume strong,#atlas:not(.still)+dialog #reply h3{animation:mark-ink .8s both}
+@keyframes mark-ink{from{clip-path:circle(3% at 20% 60%);filter:blur(4px)}to{clip-path:circle(130% at 20% 60%);filter:none}}
+}
+@media(max-width:980px){#today{display:none}}
+@media(max-width:760px){
+#savePlace{top:11px;right:52px;width:36px;height:36px;font-size:21px}
+dialog:has(#savePlace:not([hidden])) .toolbar{padding-right:97px;gap:8px}
+dialog:has(#savePlace:not([hidden])) .feature .toolbar button{font-size:.8rem;padding-right:10px}
+dialog:has(#savePlace:not([hidden])) .feature .toolbar h2{font-size:clamp(19px,5.4vw,27px)}
+dialog:has(#savePlace:not([hidden])) .exhibit article{padding-top:24px}
+.trail-tabs{gap:2px;justify-content:flex-start}
+.trail-tabs button,.hours button{padding:8px 11px;font-size:.81rem}
+.trail-title{margin-top:16px}
+.hours{gap:2px;padding-bottom:12px}
+.journal,.life-content,.council{grid-template-columns:1fr;padding-top:10px;gap:18px}
+.journal section+section{border-left:0;border-top:var(--edge-line);padding:0}
+.volume article{padding:25px 12px;outline-offset:-6px}
+.volume strong{font-size:clamp(32px,10vw,62px)}
+#view .volume p{font-size:clamp(17px,4.2vw,24px);overflow-wrap:anywhere}
+.volume{border-width:3px}
+.barline{grid-template-columns:41% 1fr 50px;font-size:.86rem}
+.civic{min-height:0;padding:15px 18px;background-image:linear-gradient(#0a0c11af,#0a0c11d9),url(bursa.webp)}
+.civic .kicker{margin:0}
+.civic progress{margin-block:5px 8px}
+.civic .trail-line{margin-top:4px;font-size:.9rem}
+.life-paint{max-width:460px;margin:auto}
+.historian form .gold{padding-inline:13px}
+.prompts button{padding:7px 5px}
+#view .feature .toolbar select{font-size:14px}
+}
+@media(max-width:530px){
+dialog:has(#savePlace:not([hidden])) .archive .toolbar{padding-left:10px}
+.chronology #heading{font-size:1.28rem}
+.chronology .toolbar #bioJump{font-size:.76rem}
+.toolbar .hub-return{width:23px;padding-right:7px}
+.f-menu #notebook{padding-right:0;font-size:.8rem}
+.kin{line-height:1.4}
+#view .feature .toolbar h2{overflow-wrap:anywhere}
+}
+@media(max-width:370px){.sovereign .toolbar .hub-return{display:none}.chronology #heading{font-size:1.13rem}.archive .toolbar button{font-size:.73rem}}
+@media(prefers-reduced-motion:reduce){.intro-ink{display:none!important}}
