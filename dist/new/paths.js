@@ -54,26 +54,6 @@ function placeName(k){
  if(!validPlace(k))return ''
  return itemFor(k)?.[EN?2:1]||(/king/.test(k)?dynasty[+k.slice(4)].name:/person/.test(k)?people[+k.slice(6)][0]:events[+k.match(/\d+/)[0]].name)
 }
-function directory(h){
- const tile=k=>{let [key,t,e,a,b]=itemFor(k);return `<button data-go="${key}" class="link-${key}"><span>${tr(t,e)}</span><small>${tr(a,b||a)}</small><svg><use href="#next"/></svg></button>`}
- const tabs=[tr('Tümü','All'),...directoryGroups.map(a=>a[EN?1:0])]
- h.innerHTML=`<div class="spotlight">${['hall','cities','books'].map(tile).join('')}</div>
- <button data-go="ataturk" class="mk-entry"><span>1881　—　1938</span><strong>Mustafa Kemal Atatürk</strong><small>${tr('Hayatı, düşünceleri ve eserleri','Life, ideas and writings')} ↗</small></button>
- <div class="daily-entry"><button data-go="daily"><small>${tr('Saraydan çarşıya','From court to market')}</small>${placeName('daily')} ↗</button><button data-go="records"><small>${documentsData.length} ${tr('kayıt','records')}</small>${placeName('records')} ↗</button></div><div class="quickways"><button data-go="gamehub">${placeName("gamehub")}</button><button data-go="vault">${placeName("vault")}</button><button data-go="worlds">${placeName('worlds')}</button><button data-go="script">${placeName('script')}</button><button data-go="study">${placeName('study')}</button><button data-go="court">${placeName('court')}</button><button data-go="guide">${placeName('guide')}</button></div><div class="trail-tabs">${tabs.map((x,i)=>`<button data-filter="${i}">${x}</button>`).join('')}</div>
- <div id="trails"></div>
- <div class="preferences"><button data-go="sources">${tr('Kaynaklar','Sources')}</button><button data-go="motion">${paused?tr('Hareketi başlat','Enable motion'):tr('Hareketi durdur','Reduce motion')}</button><a href="?lang=${EN?'tr':'en'}">${tr('English','Türkçe')}</a></div>`
- function set(i){
- h.querySelectorAll('[data-filter]').forEach((el,j)=>el.setAttribute('aria-pressed',j===i))
- $('#trails').innerHTML=directoryGroups.map(([t,e,keys],j)=>{
- if(i&&i!==j+1)return ''
- return `<div class="trail-title">${tr(t,e)}</div><div class="directory">${keys.split(' ').map(tile).join('')}</div>`
- }).join('');h.scrollTop=0
- }
- h.querySelectorAll('[data-filter]').forEach((el,i)=>el.onclick=()=>set(i))
- set(0)
- h.parentElement.querySelector('.toolbar').insertAdjacentHTML('beforeend',`<button data-go="profile" id="notebook">${tr('Defterim','Notebook')} ↗</button>`)
- return true
-}
 function horizonCredits(){
  return '<h3>'+tr('Görseller ve modeller','Imagery and models')+'</h3><p>'+tr('Şehir sokakları ve cami inşası temsili anlatımlardır. Sanal müzedeki dokuz model CC BY 4.0 lisanslıdır. Blender’da düzenlenip web için sıkıştırıldı. Eserlerin altında hazırlayan kişiye ve asıl modele ulaşabilirsiniz. Küredeki eyaletler merkezleriyle, yollar duraklarıyla gösterilir. Aile haritası Natural Earth verilerini kullanır.','Streets and construction stages are illustrative. Nine CC BY 4.0 models were prepared with Blender and compressed for the web. See each object for the creator and original source. The globe shows provincial centres and route stops. The family map uses Natural Earth data.')+'</p><p>'+[
  ['vault/sources.txt',tr('Hazine dairesi · Eser künyeleri','Treasury · Credits')],['divan/sources.txt',tr('Yeni bölümlerin kaynakları','New section credits')],['divan/models/credits.json',tr('Sanal müze · Model künyeleri','Museum halls · Model credits')],['horizons/palace/credits.txt','Topkapı · The Met & Poly Haven'],['horizons/earth/credits.txt','NASA Blue Marble'],['horizons/bosphorus/credits.txt',tr('Haliç','Golden Horn')],['https://polyhaven.com/a/studio_small_08','Studio Small 08'],['https://polyhaven.com/a/sandstone_blocks_05','Sandstone Blocks 05'],['https://polyhaven.com/a/wood_table_001','Wood Table 001'],['https://polyhaven.com/a/marble_01','Marble 01'],['https://www.naturalearthdata.com/','Natural Earth']
@@ -103,7 +83,8 @@ function upload(){
  return serial
 }
 async function loadNotebook(){
- if(typeof fetch!=='function')return
+ // GitHub Pages serves static files. The notebook is kept in localStorage.
+ if(location.hostname.endsWith('.github.io')||typeof fetch!=='function')return
  const before=version
  try{const r=await fetch('/api/profile',{cache:'no-store'});if(!r.ok)return
  const p=await r.json();connected=true
