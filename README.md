@@ -2,6 +2,8 @@
 
 **Osmanlı’dan Cumhuriyet’e interaktif tarih atlası ve sanal müze**
 
+**[Siteyi ziyaret et](https://pitcairns.github.io/Devlet-i-Aliyye/)**
+
 İstanbul’un silüeti 1452’den 1600’e nasıl değişti? Cumhuriyet’in ilanını 1923 tarihli kanunun hangi satırında okuyabiliriz? Devlet-i Aliyye’de aynı dönemi bir harita, bir insanın hayatı ve bir arşiv belgesi üzerinden inceleyebilirsiniz.
 
 ![Haliç’ten görülen İstanbul kıyıları, surları ve kubbeleri](dist/city/1.webp)
