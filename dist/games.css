@@ -92,3 +92,25 @@
  .gp-card{min-height:168px}
  .gp-product{font-size:.83rem}
 }
+
+.gp-card span svg{width:63%;height:63%}
+.international .gp-card{padding-top:46px;overflow-wrap:anywhere}
+.international .gp-card strong{hyphens:auto;line-height:1.13}
+.international .gp-card small{letter-spacing:.04em}
+.international .gp-badges{grid-template-columns:repeat(3,minmax(0,1fr));overflow-wrap:anywhere}
+.international .gp-stats,.international .gp-product{overflow-wrap:anywhere}
+html[lang=ar] .gp-card small{letter-spacing:normal}
+@media(max-width:440px){
+ .international .gp-card strong{font-size:clamp(17px,5vw,22px)}
+ .international .gp-card{padding-inline:9px}
+ #view .feature:has(.gp) .toolbar button[data-go=menu]{font-size:0}
+ .international .feature:has(.gp) .toolbar h2{overflow-wrap:anywhere;font-size:21px;line-height:1.15}
+ .international .feature:has(.gp) .toolbar{min-height:60px}
+}
+@media(max-width:350px){
+ .international .gp-cards{grid-template-columns:1fr}
+ .international .gp-card{min-height:135px}
+ .international .gp-product b{grid-column:1/-1}
+ .international .gp-product{grid-template-columns:1fr 1fr}
+ .international .gp-controls button{min-width:0;padding:6px;flex:auto}
+}

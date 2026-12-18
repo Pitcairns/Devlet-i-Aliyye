@@ -1,5 +1,5 @@
 const divanGames=(()=>{
- const t=tr
+ const t=exploreLocale.choose
  const catalog=[
  ['vizier','Bir günlüğüne sadrazam ol','Grand vizier for a day','5 karar','5 decisions','salon','Divan mührü','Council seal','Günü tamamla','Complete a day'],
  ['trade','Kervan yolları','Caravan routes','Ticaret','Trade','sea','Bezirgân','Merchant','En az 180 akçeyle dön','Finish with 180 akçe'],
@@ -8,6 +8,8 @@ const divanGames=(()=>{
  ['duel','Bilgi meydanı','Quiz arena','İki oyuncu','Two players','meclis','Münazır','Debater','Bir yarışmayı bitir','Finish a match'],
  ['vault','Hazine dairesi','The treasury','3B eserler','3D objects','tile','Koleksiyoncu','Collector','Üç farklı eser incele','Examine three pieces']
  ]
+ // Translate text fields only. IDs, images and saved progress stay language-independent.
+ for(const row of catalog)for(const i of [2,4,7,9])row[i]=exploreLocale.local(row[i])
  const date=()=>new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Istanbul'}).replaceAll('-','')
  const daily=()=>{const n=Math.floor(Date.parse(date().replace(/(....)(..)(..)/,'$1-$2-$3'))/86400000)
  return [catalog[n%3],catalog[3+n%2],catalog[5]]}
@@ -34,7 +36,7 @@ const divanGames=(()=>{
  function gamehub(h){
   const show=()=>{
    const {label,n,xp}=level()
-   h.innerHTML=`<div class="gp gp-hub"><div class="gp-main"><div class="gp-cards">${catalog.map(([key,a,b,c,d,pic],i)=>`<button class="gp-card" style="--art:url('${pic}.webp')" data-go="${key}"><small>0${i+1} &nbsp; / &nbsp; ${t(c,d)}</small><strong>${t(a,b)}</strong><span>↗</span></button>`).join('')}</div></div>
+   h.innerHTML=`<div class="gp gp-hub"><div class="gp-main"><div class="gp-cards">${catalog.map(([key,a,b,c,d,pic],i)=>`<button class="gp-card" style="--art:url('${pic}.webp')" data-go="${key}"><small>0${i+1} &nbsp; / &nbsp; ${t(c,d)}</small><strong>${t(a,b)}</strong><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></span></button>`).join('')}</div></div>
    <aside><div class="kicker">${t('Rütbem','My rank')}</div><h4>${label}</h4><progress value="${n===5?100:xp%100}" max="100"></progress>
    <h4>${t('Günün görevleri','Today’s missions')} · ${daily().filter(a=>done(a[0])).length}/3</h4>
    ${daily().map(a=>`<button class="gp-task" data-go="${a[0]}"><span>${done(a[0])?'✓':'◇'}</span>${a[EN?9:8]}<b>${done(a[0])?'✓':'+20'}</b></button>`).join('')}
@@ -69,7 +71,7 @@ const divanGames=(()=>{
   function start(){s=[78,42,38];history=[];show()}
   function show(){
    const i=history.length,q=deck[i],end=!q
-   h.innerHTML=`<div class="gp">${link}${stats(labels.map((a,k)=>[a,s[k]]))}<div class="gp-story"><div class="gp-cover" style="--art:url('salon.webp')"><div class="kicker">${end?t('Gün sonu','End of day'):q[0]+' · '+(i+1)+' / 5'}</div><h3>${end?(Math.min(...s)>=35?t('Dengeli idare','Balanced rule'):labels[s.indexOf(Math.min(...s))]+t(' öncelik bekliyor',' needs attention')):q[1]}</h3></div>
+   h.innerHTML=`<div class="gp">${link}${stats(labels.map((a,k)=>[a,s[k]]))}<div class="gp-story"><div class="gp-cover" style="--art:url('salon.webp')"><div class="kicker">${end?t('Gün sonu','End of day'):q[0]+' · '+(i+1)+' / 5'}</div><h3>${end?(Math.min(...s)>=35?t('Dengeli idare','Balanced rule'):(exploreLocale.active?t('','Needs attention')+' · '+labels[s.indexOf(Math.min(...s))]:labels[s.indexOf(Math.min(...s))]+t(' öncelik bekliyor',' needs attention'))):q[1]}</h3></div>
    <aside>${end?award('vizier')+`<button class="gp-act" id="gp-again">${t('Yeniden oyna','Play again')} ↻</button>`:`<h4>${t('Hükmün nedir?','Your decree')}</h4>${[0,1].map(j=>`<button class="gp-opt" data-pick="${j}" ${s[0]+deltas[i][j][0]<0?'disabled':''}>${q[2+2*j]}<small>${labels[0]} ${deltas[i][j][0]>0?'+':''}${deltas[i][j][0]}</small></button>`).join('')}`}
    <small>${t('Kurgusal senaryo. Gün sonunda üç değeri de 35 ve üzerinde tutmaya çalış.','Fictional scenario. Keep all three at 35 or more.')}</small>
    <div aria-live="polite">${history.slice().reverse().join('')}</div></aside></div></div>`
@@ -85,7 +87,7 @@ const divanGames=(()=>{
  }
 
  function trade(h){
-  const cities=['Bursa','İstanbul','İzmir','Edirne'],goods=t(['İpek','Baharat','Üzüm'],['Silk','Spices','Grapes'])
+  const cities=exploreLocale.local(['Bursa','İstanbul','İzmir','Edirne']),goods=t(['İpek','Baharat','Üzüm'],['Silk','Spices','Grapes'])
   const base=[[11,18,8],[21,11,12],[18,16,5],[19,20,11]]
   let day,cash,at,stock,note
   const prices=i=>base[i].map((p,j)=>p+(day*3+j*2+i)%5-2)
@@ -106,7 +108,7 @@ const divanGames=(()=>{
    h.querySelectorAll('[data-travel]').forEach(b=>b.onclick=()=>{const i=+b.dataset.travel;cash-=fare(i);day++;at=i;note=t('Yeni fiyatlar açıklandı.','New prices announced.');show()})
    for(const action of ['buy','sell'])h.querySelectorAll('[data-'+action+']').forEach(b=>b.onclick=()=>{
     const i=+b.dataset[action],buy=action==='buy'
-    stock[i]+=buy?1:-1;cash+=buy?-p[i]:p[i]-1;note=goods[i]+(buy?t(' alındı.',' purchased.'):t(' satıldı.',' sold.'));show()
+    stock[i]+=buy?1:-1;cash+=buy?-p[i]:p[i]-1;note=exploreLocale.active?goods[i]+' · '+exploreLocale.local(buy?'Purchased':'Sold'):goods[i]+(buy?t(' alındı.',' purchased.'):t(' satıldı.',' sold.'));show()
    })
    h.querySelector('#finish').onclick=()=>show(true)
   }
@@ -227,7 +229,7 @@ const divanGames=(()=>{
     const ready=!room.submitted
     page(`<div class="kicker">${t('Oda kodu','Room code')}</div><h3 class="roomcode">${room.code}</h3>
     <p>${room.joined?t('İki oyuncu da odada.','Both players joined.'):t('Bu kodu diğer oyuncuyla paylaş.','Share this code with your opponent.')}</p>
-    <p>${t('Bitiş','Expires')} · ${new Date(room.expires).toLocaleString(EN?'en-GB':'tr-TR')}</p>
+    <p>${t('Bitiş','Expires')} · ${new Date(room.expires).toLocaleString(exploreLocale.active?chosenLanguage:EN?'en-GB':'tr-TR')}</p>
     ${ready?`<button class="gp-act" id="begin">${t('Sorulara geç','Start round')} →</button>`:`<p>${t('Yanıtların kaydedildi. Rakip bitirince sonuç otomatik açılacak.','Answers saved. Results appear when your opponent finishes.')}</p>`}
     <p role="status"></p><button class="gp-link" id="back">${t('Lobiye dön','Return to lobby')}</button>`)
     on('#begin',()=>{answers=[];play()});on('#back',lobby)
@@ -250,12 +252,12 @@ const divanGames=(()=>{
     on('#pass',play);return
    }
    const q=questions[i]
-   page(`<div class="kicker">${room?room.code:t('Oyuncu ','Player ')+(first===null?1:2)} · ${i+1}/6</div><h3>${safeText(q.q[EN?1:0])}</h3><p>${t('Hangi yılda?','Which year?')}</p><div class="gp-answers">${q.choices.map((v,j)=>`<button class="gp-opt" data-year="${j}">${v}</button>`).join('')}</div>`)
+   page(`<div class="kicker">${room?room.code:first===null?t('Oyuncu 1','Player 1'):t('Oyuncu 2','Player 2')} · ${i+1}/6</div><h3>${safeText(exploreLocale.text(q.q[EN?1:0]))}</h3><p>${t('Hangi yılda?','Which year?')}</p><div class="gp-answers">${q.choices.map((v,j)=>`<button class="gp-opt" data-year="${j}">${v}</button>`).join('')}</div>`)
    h.querySelectorAll('[data-year]').forEach(b=>b.onclick=()=>{answers.push(+b.dataset.year);play()})
   }
   function finish(a,b){
    const names=room?t(['Sen','Rakip'],['You','Opponent']):t(['Oyuncu 1','Oyuncu 2'],['Player 1','Player 2'])
-   page(`<h3>${a===b?t('Berabere','Draw'):t('Kazanan · ','Winner · ')+names[+(a<b)]}</h3>${stats([[names[0],a+'/6'],[names[1],b+'/6']])}${award('duel')}${questions.map(o=>`<p>${safeText(o.q[EN?1:0])} · <b>${o.choices[o.key]}</b></p>`).join('')}<button id="again" class="gp-act">${t('Yeni yarışma','New match')} ↻</button>`)
+   page(`<h3>${a===b?t('Berabere','Draw'):t('Kazanan','Winner')+' · '+names[+(a<b)]}</h3>${stats([[names[0],a+'/6'],[names[1],b+'/6']])}${award('duel')}${questions.map(o=>`<p>${safeText(exploreLocale.text(o.q[EN?1:0]))} · <b>${o.choices[o.key]}</b></p>`).join('')}<button id="again" class="gp-act">${t('Yeni yarışma','New match')} ↻</button>`)
    on('#again',lobby)
   }
   lobby();return ()=>{closed=true;clearTimeout(timer)}

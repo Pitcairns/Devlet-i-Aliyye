@@ -1,6 +1,8 @@
 // Keep a visitor's place while navigating within the open exhibition.
 let discoverReturn
 function directory(h){
+ const {choose:tr,text:translate,active:translated}=exploreLocale
+ const labelFor=k=>safeText(translate(placeName(k)))
  const root=h.parentElement, toolbar=root.querySelector('.toolbar')
  const state=dialog.open && discoverReturn || {}
  const icon=path=>`<svg aria-hidden="true" viewBox="0 0 24 24"><path d="${path}"/></svg>`
@@ -16,7 +18,7 @@ function directory(h){
   ['repair','tile.webp','Bir İznik çinisinin parçalarını bir araya getir.','Piece together the fragments of an İznik tile.','Atölyeye gir','Enter the studio']
  ]
  const picks=['rulers','ataturk','independence']
- const categories=[allLabel,saved,...directoryGroups.map(a=>a[EN?1:0])]
+ const categories=[allLabel,saved,...directoryGroups.map(a=>tr(a[0],a[1]))]
  const hint=tr('Bölüm, kişi, olay veya yıl ara','Search sections, people, events or years')
  const surprise=tr('Rastgele keşfet','Surprise me')
  toolbar.insertAdjacentHTML('beforeend',`
@@ -60,7 +62,7 @@ function directory(h){
   const [key,img,t,e,cta,enCta]=spotlight[slide]
   const previous=scene.querySelector('img:last-of-type')
   scene.dataset.go=key
-  scene.innerHTML=`<img src="${img}" alt="" draggable="false"><span class="explore-title">${placeName(key)}</span><span class="explore-caption">${tr(t,e)}</span><span class="explore-action">${tr(cta,enCta)} ${arrow}</span>`
+  scene.innerHTML=`<img src="${img}" alt="" draggable="false"><span class="explore-title">${labelFor(key)}</span><span class="explore-caption">${tr(t,e)}</span><span class="explore-action">${tr(cta,enCta)} ${arrow}</span>`
   if(previous&&!reduce&&previous.animate){
    scene.prepend(previous)
    previous.animate([{opacity:1},{opacity:0}],{duration:480,fill:'forwards'}).onfinish=()=>previous.remove()
@@ -106,17 +108,28 @@ function directory(h){
   chrono:'tarih şeridi zaman çizelgesi',istanbul:'istanbul haliç 1453 3d 3b',
   music:'müzik mehter',script:'osmanlıca',records:'belge arşiv gazete ferman',books:'kitap seyahatname nutuk'
  }
- const normalize=s=>fold(s).replace(/[’']/g,'').replace(/[^\p{L}\d]+/gu,' ').trim()
+ const normalize=s=>fold(s).replace(/[٠-٩]/g,d=>String(d.charCodeAt(0)-1632)).replace(/[’']/g,'').replace(/[^\p{L}\d]+/gu,' ').trim()
  const entries=[]
  function add(type,key,name,info,terms=''){
-  entries.push({type,key,name,info,title:normalize(name),text:normalize([name,info,terms].join(' '))})
+  const title=translate(name)
+  const detail=key==='today'&&translated?new Date().toLocaleDateString(chosenLanguage,{day:'numeric',month:'long',timeZone:'Europe/Istanbul'}):translate(info)
+  entries.push({type,key,name:title,info:detail,title:normalize(title),text:normalize([name,title,info,detail,terms].join(' '))})
  }
- library.forEach(([k,t,e,a,b])=>add(1,k,tr(t,e),tr(a,b||a),[t,e,aliases[k]].join(' ')))
- dynasty.forEach((king,i)=>add(2,'king'+i,king.name,king.years,patronAliases[i]))
- people.forEach(([name,years,role],i)=>add(2,'person'+i,name,years,role))
- events.forEach(e=>add(3,'event'+e.id,e.name,e.date,String(e.year)))
- documentsData.forEach((doc,i)=>add(4,i,tr(doc.title,doc.enTitle),String(doc.year),[doc.title,doc.enTitle,doc.kind,doc.enKind].join(' ')))
- const items=new Map(entries.filter(a=>a.type!==4).map(a=>[a.key,a]))
+ const items=new Map()
+ function indexEntries(){
+  entries.length=0
+  library.forEach(([k,t,e,a,b])=>{
+   const group=directoryGroups.find(row=>row[2].split(' ').includes(k))
+   const categoryName=group?tr(group[0],group[1]):''
+   add(1,k,tr(t,e),tr(a,b||a),[t,e,aliases[k],categoryName].join(' '))
+  })
+  dynasty.forEach((king,i)=>add(2,'king'+i,king.name,king.years,[patronAliases[i],i===6?'الفاتح':''].join(' ')))
+  people.forEach(([name,years,role],i)=>add(2,'person'+i,name,years,role))
+  events.forEach(e=>add(3,'event'+e.id,e.name,translated&&e.iso?new Date(e.iso+'T12:00:00Z').toLocaleDateString(chosenLanguage,{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}):e.date,String(e.year)))
+  documentsData.forEach((doc,i)=>add(4,i,tr(doc.title,doc.enTitle),String(doc.year),[doc.title,doc.enTitle,doc.kind,doc.enKind].join(' ')))
+  for(const a of entries)if(a.type!==4)items.set(a.key,a)
+ }
+ indexEntries()
  function link({key,type,name,info},showType=false){
   const prefix=showType?kind[type]+' · ':''
   return `<button ${type===4?'data-doc':'data-go'}="${key}"><span>${safeText(name)}</span><small>${safeText(prefix+info)}</small>${arrow}</button>`
@@ -134,8 +147,8 @@ function directory(h){
   }
   let out=''
   if(!category){
-   if(items.has(last))out+=`<button class="explore-last" data-go="${last}">${icon('M3 11a9 9 0 1 1 2 7M3 5v6h6m3-4v5l3 2')}<small>${tr('Son ziyaret','Last visit')}</small><span>${safeText(placeName(last))}</span>${arrow}</button>`
-   out+=`<div class="explore-covers">${picks.map(k=>`<button data-go="${k}"><span>${placeName(k)}</span><small>${items.get(k).info}</small>${arrow}</button>`).join('')}</div>`
+   if(items.has(last))out+=`<button class="explore-last" data-go="${last}">${icon('M3 11a9 9 0 1 1 2 7M3 5v6h6m3-4v5l3 2')}<small>${tr('Son ziyaret','Last visit')}</small><span>${labelFor(last)}</span>${arrow}</button>`
+   out+=`<div class="explore-covers">${picks.map(k=>`<button data-go="${k}"><span>${labelFor(k)}</span><small>${items.get(k).info}</small>${arrow}</button>`).join('')}</div>`
   }
   directoryGroups.forEach(([t,e,keys],i)=>{
    if(category&&category!==i+2)return
@@ -166,7 +179,7 @@ function directory(h){
     return a.type===3&&a.info.includes(query)?3:4
    }
    const hits=query?entries.filter(a=>(!scope||a.type===scope)&&tokens.every(token=>a.text.includes(token))).sort((a,b)=>rank(a)-rank(b)):[]
-   status.textContent=tr(hits.length+' sonuç',hits.length+' result'+(hits.length===1?'':'s'))
+   status.textContent=translated?translate('Results')+' · '+hits.length.toLocaleString(chosenLanguage):tr(hits.length+' sonuç',hits.length+' result'+(hits.length===1?'':'s'))
    results.innerHTML=hits.length?`<div class="explore-list">${hits.map(a=>link(a,true)).join('')}</div>`:
     empty(tr('Başka bir sözcük veya yıl dene. Örneğin “Fatih”, “1453” ya da “Lozan”.','Try another name or year, such as “Fatih”, “1453” or “Lausanne”.'))
   }else results.innerHTML=browse()
@@ -204,6 +217,13 @@ function directory(h){
   if(show.contains(e.target)&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();advance(e.key==='ArrowRight'?1:-1)}
  }
  dialog.addEventListener('keydown',shortcut)
+ function refreshIndex(){
+  const top=h.scrollTop
+  indexEntries()
+  render()
+  h.scrollTop=top
+ }
+ document.addEventListener('divan-language-ready',refreshIndex)
  input.value=state.query||''
  move(0)
  toggle(playing)
@@ -211,6 +231,7 @@ function directory(h){
  h.scrollTop=state.top||0
  cleanup=()=>{
   discoverReturn={query:input.value,category,scope,slide,playing,top:h.scrollTop}
+  document.removeEventListener('divan-language-ready',refreshIndex)
   h.onscroll=null
   clearTimeout(timer)
   dialog.removeEventListener('keydown',shortcut)

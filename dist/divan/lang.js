@@ -66,8 +66,15 @@
   dict['Historic view'+suffix]=dict['Historic view']+suffix
  }
  dict['3D tour →']=dict['3D tour']+' →'
+ // The trade game uses Stop for a location, but the viewer uses it as a verb.
+ Object.assign(dict,exploreLocale.labels)
+ dict.Stop=exploreLocale.local('Pause')
+ exploreLocale.ready(dict)
  const translate=s=>{
   const key=s.trim()
+  const piece=/^(\d+ \/ \d+ · )(.+)$/.exec(key)
+  if(piece&&Object.hasOwn(dict,piece[2]))return piece[1]+dict[piece[2]]
+  if(/^Objects explored · \d+\/\d+$/.test(key))return key.replace('Objects explored',dict['Objects explored'])
   if(!Object.hasOwn(dict,key))return s
   return s.replace(key,()=>dict[key])
  }
@@ -82,8 +89,8 @@
   if(root.nodeType!==1||root.closest(omit))return
   const walk=document.createTreeWalker(root,NodeFilter.SHOW_TEXT)
   while(walk.nextNode())transform(walk.currentNode)
-  const sel='[title],[placeholder],[aria-label]'
-  for(const el of [...(root.matches(sel)?[root]:[]),...root.querySelectorAll(sel)])if(!el.closest(omit))for(const attr of ['title','placeholder','aria-label']){
+  const sel='[title],[placeholder],[aria-label],[alt]'
+  for(const el of [...(root.matches(sel)?[root]:[]),...root.querySelectorAll(sel)])if(!el.closest(omit))for(const attr of ['title','placeholder','aria-label','alt']){
    if(!el.hasAttribute(attr))continue
    const old=el.getAttribute(attr),next=translate(old);if(next!==old)el.setAttribute(attr,next)
   }
@@ -97,9 +104,16 @@
  }
  scan(document.body);note()
  new MutationObserver(list=>{
-  for(const item of list){if(item.type==='characterData')transform(item.target);else item.addedNodes.forEach(scan)}
+  for(const item of list){if(item.type==='characterData')transform(item.target)
+   else if(item.type==='attributes'){
+    const el=item.target,attr=item.attributeName
+    if(el.closest('.f-vault')&&el.hasAttribute(attr)){
+     const old=el.getAttribute(attr),next=translate(old)
+     if(old!==next)el.setAttribute(attr,next)
+    }
+   }else item.addedNodes.forEach(scan)}
   if($('.f-menu .preferences')&&!$('.translation-note'))note()
- }).observe(document.body,{subtree:true,characterData:true,childList:true})
+ }).observe(document.body,{subtree:true,characterData:true,childList:true,attributeFilter:['alt','aria-label']})
  }
- fetch('divan/'+current+'.json').then(r=>r.json()).then(start).catch(()=>{document.documentElement.lang='en';label.querySelector('span').textContent='EN'})
+ fetch('divan/'+current+'.json').then(r=>r.json()).catch(()=>({})).then(start)
 })()

@@ -152,3 +152,22 @@ html[lang=ar] .explore-scene{direction:ltr}
  .f-menu .toolbar #notebook svg{display:block}
  .f-menu .toolbar #notebook span{display:none}
 }
+
+.international .explore-group h3,.international .explore-covers span{overflow-wrap:anywhere;hyphens:auto}
+.international .explore-title{max-width:100%;overflow-wrap:anywhere}
+.international .explore-last small{white-space:nowrap}
+html[lang=ar] .explore-covers button{align-items:flex-end;text-align:right}
+html[lang=ar] .explore-covers small{direction:ltr}
+html[lang=ar] .explore-search input{direction:rtl}
+html[lang=ar] .explore-scene>span{direction:rtl;text-align:right;line-height:1.35}
+html[lang=ar] .explore-nav,html[lang=ar] .explore-list{letter-spacing:normal}
+@media(max-width:500px){
+ .international .explore-action{max-width:calc(100% - 205px);gap:4px;padding-inline:8px}
+ .international .explore-action svg{display:none}
+ .international .explore-scene{padding-bottom:80px}
+ .international .explore-caption{line-height:1.32}
+ .international .explore-title{font-size:clamp(28px,8vw,40px)}
+}
+@media(max-width:410px){
+ .international .explore-action{max-width:calc(100% - 164px)}
+}
