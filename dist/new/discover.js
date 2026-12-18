@@ -29,6 +29,9 @@ function directory(h){
   </div>
   <button class="explore-random" aria-label="${surprise}" title="${surprise}">${icon('M3 6h2c6 0 7 12 13 12h3m-3-3 3 3-3 3M3 18h2c2 0 3-1 5-3.5M14 9c1.6-2 2.5-3 4-3h3m-3-3 3 3-3 3')}<span>${surprise}</span></button>
   <button data-go="profile" id="notebook" title="${tr('Defterim','Notebook')}" aria-label="${tr('Defterim','Notebook')}">${icon('M4 20V6c0-2 1-3 3-3h12v15H7a2 2 0 0 0 0 4h12M9 3v15')}<span>${tr('Defterim','Notebook')}</span></button>`)
+ const languageLink=new URL(location.href.split(/[?#]/)[0])
+ languageLink.searchParams.set('bolum','menu')
+ languageLink.searchParams.set('lang',EN?'tr':'en')
  const last=profileState.last
  h.innerHTML=`
   <section class="explore-show" aria-label="${tr('Öne çıkanlar','Highlights')}">
@@ -43,7 +46,7 @@ function directory(h){
   <nav class="explore-nav" aria-label="${tr('Kategoriler','Categories')}"></nav>
   <div class="explore-status" role="status"></div>
   <div id="trails"></div>
-  <div class="preferences"><button data-go="sources">${tr('Kaynaklar','Sources')}</button><button data-go="motion">${paused?tr('Hareketi başlat','Enable motion'):tr('Hareketi durdur','Reduce motion')}</button><a href="?lang=${EN?'tr':'en'}">${tr('English','Türkçe')}</a></div>`
+  <div class="preferences"><button data-go="sources">${tr('Kaynaklar','Sources')}</button><button data-go="motion">${paused?tr('Hareketi başlat','Enable motion'):tr('Hareketi durdur','Reduce motion')}</button><a href="${safeText(languageLink.href)}">${tr('English','Türkçe')}</a></div>`
  const find=q=>root.querySelector(q)
  const input=find('input'), clear=find('.explore-search button')
  const nav=find('nav'),results=find('#trails'),status=find('.explore-status')
@@ -108,7 +111,7 @@ function directory(h){
   chrono:'tarih şeridi zaman çizelgesi',istanbul:'istanbul haliç 1453 3d 3b',
   music:'müzik mehter',script:'osmanlıca',records:'belge arşiv gazete ferman',books:'kitap seyahatname nutuk'
  }
- const normalize=s=>fold(s).replace(/[٠-٩]/g,d=>String(d.charCodeAt(0)-1632)).replace(/[’']/g,'').replace(/[^\p{L}\d]+/gu,' ').trim()
+ const normalize=s=>fold(s).replace(/[’']/g,'').replace(/[^\p{L}\d]+/gu,' ').trim()
  const entries=[]
  function add(type,key,name,info,terms=''){
   const title=translate(name)
@@ -239,4 +242,4 @@ function directory(h){
  }
  return true
 }
-dialog.addEventListener('close',()=>{discoverReturn=null})
+dialog.addEventListener('close',()=>{if(!dialog.open)discoverReturn=null})

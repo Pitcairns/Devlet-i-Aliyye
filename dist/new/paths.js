@@ -61,18 +61,36 @@ function horizonCredits(){
 }
 const nowButton=$('#today')
 nowButton.textContent=placeName('today')
-const profileState={medals:[],name:'',share:false,last:'',seen:[],stars:[],scores:[0,0,0]}
-let connected=false,pending,serial=Promise.resolve(),version=0
-try{
- Object.assign(profileState,JSON.parse(localStorage.getItem('divan-notebook')||'{}'))
- const prev=JSON.parse(localStorage.getItem('divan-quiz')||'{}')
- profileState.scores=[0,1,2].map(i=>Math.max(profileState.scores[i]||0,prev[i]||0))
-}catch{}
-function persist(sync=true){
- try{localStorage.setItem('divan-notebook',JSON.stringify(profileState));localStorage.setItem('divan-quiz',JSON.stringify({...profileState.scores}))}catch{}
- if(sync&&profileState.name&&connected){
- clearTimeout(pending);pending=setTimeout(upload,450)
+// Accept older or partial notebooks without letting one invalid field disable the atlas.
+function readState(key){
+ try{return JSON.parse(localStorage.getItem(key))}catch{return null}
+}
+function normalizeNotebook(raw,previous){
+ const list=(key,valid)=>Array.isArray(raw?.[key])?[...new Set(raw[key].filter(valid))]:[]
+ const savedPlace=k=>validPlace(k)&&!/^(act|step)\d+$/.test(k)
+ const score=n=>Number.isInteger(n)&&n>=0&&n<=60?n:0
+ return {
+  name:typeof raw?.name==='string'?raw.name.slice(0,28):'',
+  share:raw?.share===true,
+  last:savedPlace(raw?.last)?raw.last:'',
+  seen:list('seen',savedPlace),stars:list('stars',savedPlace),
+  medals:list('medals',v=>typeof v==='string'&&/^[a-z]+(?:\d{8})?$/.test(v)),
+  scores:[0,1,2].map(i=>Math.max(score(raw?.scores?.[i]),score(previous?.[i])))
  }
+}
+const profileState=normalizeNotebook(readState('divan-notebook'),readState('divan-quiz'))
+let connected=false,pending,serial=Promise.resolve(),version=0
+function persist(sync=true){
+ let saved=false
+ try{
+  localStorage.setItem('divan-notebook',JSON.stringify(profileState))
+  saved=true
+  localStorage.setItem('divan-quiz',JSON.stringify(profileState.scores))
+ }catch{}
+ if(sync&&profileState.name&&connected){
+  clearTimeout(pending);pending=setTimeout(upload,450)
+ }
+ return saved
 }
 function upload(){
  const body=JSON.stringify(profileState)
@@ -84,11 +102,12 @@ function upload(){
 }
 async function loadNotebook(){
  // GitHub Pages serves static files. The notebook is kept in localStorage.
- if(location.hostname.endsWith('.github.io')||typeof fetch!=='function')return
+ if(staticAtlas||typeof fetch!=='function')return
  const before=version
  try{const r=await fetch('/api/profile',{cache:'no-store'});if(!r.ok)return
- const p=await r.json();connected=true
- if(p&&before===version){
+ const data=await r.json();connected=true
+ if(data&&before===version){
+ const p=normalizeNotebook(data)
  p.medals=[...new Set([...(p.medals||[]),...profileState.medals])]
  p.seen=[...new Set([...p.seen,...profileState.seen])]
  if(profileState.last&&dialog.open)p.last=profileState.last
@@ -136,14 +155,15 @@ function profilePage(h){
  ${validPlace(p.last)?row(p.last,placeName(p.last),tr('Devam et','Resume')):''}
  <h4>${tr('Favorilerim','Favourites')}</h4>${p.stars.filter(validPlace).map(k=>row(k,placeName(k),'★')).join('')||`<p>${tr('Bir bölümdeki ☆ simgesine dokunarak buraya ekleyin.','Tap ☆ in a section to save it here.')}</p>`}
  <button id="certificate" class="gold" ${award?'':'disabled'}>${tr('Katılım belgesi','Certificate')} ↓</button><small>${tr('10 olay okuyun veya sınavlarda 40 puan kazanın.','Read 10 events or earn 40 quiz points.')}</small></section>
- <section><h4>${tr('Üyelik ve profil','Membership and profile')}</h4>
+ <section><h4>${connected?tr('Üyelik ve profil','Membership and profile'):tr('Profil','Profile')}</h4>
  <p>${connected?tr('Takma adınızı kaydedince defteriniz bu sitedeki oturumunuza bağlanır.','Save a nickname to link your notebook to your sign-in on this site.'):tr('Defter bu cihazda saklanıyor.','Notebook saved on this device.')}</p>
  <form id="member"><label>${tr('Takma ad','Nickname')}<input required minlength="2" maxlength="28" value="${nickname}"></label>
- <label><input type="checkbox" ${p.share?'checked':''}> ${tr('Takma adımı ve puanımı site sıralamasında göster','Show my nickname and score on this site’s leaderboard')}</label>
+ ${connected?`<label><input type="checkbox" ${p.share?'checked':''}> ${tr('Takma adımı ve puanımı site sıralamasında göster','Show my nickname and score on this site’s leaderboard')}</label>`:''}
  <button class="gold">${tr('Profili kaydet','Save profile')}</button><small role="status"></small></form>
- <h4>${tr('Liderlik tablosu','Leaderboard')}</h4><div id="ranks"></div>${row('quiz',placeName('quiz'),'→')}</section></div>`
+ ${connected?`<h4>${tr('Liderlik tablosu','Leaderboard')}</h4><div id="ranks"></div>`:''}${row('quiz',placeName('quiz'),'→')}</section></div>`
  const rank=h.querySelector('#ranks')
  async function ranks(){
+ if(!rank)return
  let rows=[]
  try{if(connected){const r=await fetch('/api/rank',{cache:'no-store'});if(r.ok)rows=await r.json()}}catch{}
  rank.innerHTML=rows.length?rows.map((r,i)=>`<div class="trail-line"><span>${seq(i)}　${safeText(r.nickname)}</span><b>${r.points}</b></div>`).join(''):`<small>${tr('Henüz katılımcı yok.','No participants yet.')}</small>`
@@ -152,11 +172,12 @@ function profilePage(h){
  const form=$('#member')
  form.onsubmit=async e=>{
  e.preventDefault();const name=form.elements[0].value.trim(),status=form.querySelector('small')
- if(!/^[\p{L}\p{M}0-9 ._-]{2,28}$/u.test(name)){status.textContent=tr('2–28 harf veya rakam kullanın.','Use 2–28 letters or digits.');return}
- version++;p.name=name;p.share=form.elements[1].checked;persist(false)
+ if(!/^[\p{L}\p{M}0-9 ._-]{2,28}$/u.test(name)||!/[\p{L}0-9]/u.test(name)){status.textContent=tr('2–28 harf veya rakam kullanın.','Use 2–28 letters or digits.');return}
+ version++;p.name=name;if(connected)p.share=!!form.querySelector('[type=checkbox]')?.checked
+ const stored=persist(false)
  h.querySelector('h3').textContent=name
  const ok=connected&&await upload()
- status.textContent=ok?tr('Profiliniz kaydedildi.','Profile saved.'):tr('Yalnız bu cihazda kaydedildi.','Saved on this device only.')
+ status.textContent=ok?tr('Profiliniz kaydedildi.','Profile saved.'):stored?tr('Yalnız bu cihazda kaydedildi.','Saved on this device only.'):exploreLocale.choose('Kaydedilemedi. Tarayıcının depolama iznini ve boş alanı kontrol edin.','Unable to save. Check browser storage permissions and free space.')
  ranks()
  }
  $('#certificate').onclick=()=>{

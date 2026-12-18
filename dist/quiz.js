@@ -3,8 +3,7 @@ function historyQuiz(h){
  const badges=tr(['Kâşif','Kâtip','Vakanüvis'],['Explorer','Scribe','Chronicler'])
  const mixes=tr(['Karma','Padişahı bul','Sıraya diz','Yılı bul'],['Mixed','Name the sultan','Put in order','Find the year'])
  const pool=[[1326,1453,1514,1526,1683,1839,1299,1354,1402,1413,1538],[1389,1396,1444,1461,1517,1557,1571,1609,1638,1699,1774,1808,1876],[1337,1416,1448,1473,1484,1516,1555,1577,1606,1639,1656,1669,1688,1711,1739,1792,1864]]
- let results={},level=0,mix=0,questions,index,score
- try{results=JSON.parse(localStorage.getItem('divan-quiz'))||{}}catch{}
+ let results=profileState.scores.slice(),level=0,mix=0,questions,index,score
  const shuffle=arr=>{const a=[...arr];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
  const buttons=(labels,attr,n)=>labels.map((l,i)=>`<button data-${attr}="${i}" aria-pressed="${i===n}">${l}</button>`).join('')
  function lobby(){
@@ -76,7 +75,6 @@ function historyQuiz(h){
  }
  function end(){
  results[level]=Math.max(score,results[level]||0);saveScores(results)
- try{localStorage.setItem('divan-quiz',JSON.stringify(results))}catch{}
  h.innerHTML=`<div class="game"><div class="kicker">${levels[level]} · ${mixes[mix]}</div><h3>${score} / 60</h3><p>${score/10} / 6 ${tr('doğru cevap','correct answers')}</p><h4>${score>=40?'✦ '+badges[level]+tr(' rozeti kazandınız',' badge earned'):tr('Rozet için gereken puan 40.','You need 40 points for the badge.')}</h4>
  <button class="gold" id="again">${tr('Tekrar oyna','Play again')}</button>　<button id="options">${tr('Seviye seç','Choose level')}</button></div>`
  $('#again').onclick=start;$('#options').onclick=lobby;h.scrollTop=0

@@ -160,7 +160,10 @@ const divanGames=(()=>{
    h.querySelector('#settle').onclick=()=>{city.cash+=income;city.turn++;city.pop+=growth;show()}
    h.querySelector('#restart').onclick=start
   }
-  if(city?.plots?.length===16)show();else start()
+  const validPlot=p=>p===null||(Array.isArray(p)&&Number.isInteger(p[0])&&p[0]>=0&&p[0]<names.length&&[1,2].includes(p[1]))
+  if(Array.isArray(city?.plots)&&city.plots.length===16&&city.plots.every(validPlot)&&
+    [city.cash,city.turn,city.pop].every(v=>Number.isSafeInteger(v)&&v>=0)&&city.turn>0)show()
+  else start()
  }
 
  function lab(h){
@@ -197,11 +200,14 @@ const divanGames=(()=>{
    let last=''
    try{last=localStorage.getItem('matchCode')||''}catch{}
    page(`<div class="gp-story"><div class="gp-cover" style="--art:url('meclis.webp')"><div class="kicker">${t('2 oyuncu · 6 soru','2 players · 6 questions')}</div><h3>${t('Hangi yılda?','Which year?')}</h3><button class="gp-act" id="localplay">${txt} →</button></div><aside>
+   ${staticAtlas?`<h4>${t('İki oyuncu','Two players')}</h4>
+   <p>${t('Aynı altı soruyu sırayla yanıtlayın. İlk turdan sonra cihazı diğer oyuncuya verin.','Take turns answering the same six questions. Pass the device to the other player after the first round.')}</p>
+   <small>${t('Bu sürümde çevrimiçi oda açılamıyor.','Online rooms are unavailable on this site.')}</small>`:`
    <h4>${t('Davetli yarışma','Private match')}</h4><p>${t('Siteye erişimi olan başka bir hesapla oyna. İkiniz de aynı altı soruyu kendi zamanınızda yanıtlayın. Oda 24 saat açık.','Play with another account that has site access. Each player answers the same six questions within 24 hours.')}</p>
    <button id="create" class="gp-act">${t('Oda oluştur','Create room')}</button>
    <form id="matchjoin"><label>${t('Oda kodu','Room code')}<input maxlength="12" autocomplete="off" required pattern="[A-Fa-f0-9]{12}" value="${/^[A-F0-9]{12}$/.test(last)?last:''}"></label>
    <button class="gp-opt">${t('Katıl veya devam et','Join or resume')} →</button></form>
-   <p role="status"></p></aside></div>`)
+   <p role="status"></p>`}</aside></div>`)
    on('#localplay',()=>{
     const mix=a=>a.map(v=>[Math.random(),v]).sort((a,b)=>a[0]-b[0]).map(x=>x[1])
     const pool=events.filter(e=>Number.isInteger(e.year)&&e.year>=1300&&!e.name.includes(String(e.year)))
@@ -211,6 +217,7 @@ const divanGames=(()=>{
     })
     first=null;play()
    })
+   if(staticAtlas)return
    on('#create',()=>request('create'))
    h.querySelector('form').onsubmit=e=>{e.preventDefault();request('join',h.querySelector('input').value.toUpperCase())}
   }

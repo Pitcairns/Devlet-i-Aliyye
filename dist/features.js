@@ -206,13 +206,13 @@ function records(h){
   ids=documentsData.map((_,j)=>j).filter(j=>{
    const r=documentsData[j]
    if(!inReadingGroup(r,j,+group.value))return false
-   const words=fold([r.title,r.enTitle,r.kind,r.enKind,r.year,r.info,r.enInfo,r.original,r.modern,r.enModern,r.credit,r.notes?.flat().join(" "),r.town!=null?towns[r.town].slice(0,2).join(' '):''].join(' '))
+   const words=searchText([r.title,r.enTitle,r.kind,r.enKind,r.year,r.info,r.enInfo,r.original,r.modern,r.enModern,r.credit,r.notes?.flat().join(" "),r.town!=null?towns[r.town].slice(0,2).join(' '):''])
    return terms.every(t=>words.includes(t))
   })
   $('.catalogue output').textContent=ids.length+' / '+documentsData.length
   $('.shelf').hidden=!ids.length
   h.querySelectorAll('.shelf button').forEach(b=>b.disabled=ids.length<2)
-  list.innerHTML=ids.map(j=>`<option value="${j}">${documentsData[j].year} · ${documentsData[j][EN?'enTitle':'title']}</option>`).join('')
+  list.innerHTML=ids.map(j=>`<option value="${j}">${documentsData[j].year} · ${safeText(exploreLocale.text(documentsData[j][EN?'enTitle':'title']))}</option>`).join('')
   if(ids.length)sheet(ids.includes(i)?i:ids[0])
   else {release();folio.textContent=tr('Kayıt bulunamadı. Aramayı veya filtreyi değiştirin.','No records found. Change your search or filter.')}
  }
@@ -220,7 +220,8 @@ function records(h){
  search.oninput=group.onchange=filter
  const move=d=>sheet(ids[(ids.indexOf(i)+d+ids.length)%ids.length])
  $('.shelf .prev').onclick=()=>move(-1);$('.shelf .next').onclick=()=>move(1);filter()
- return ()=>release()
+ document.addEventListener('divan-language-ready',filter)
+ return ()=>{document.removeEventListener('divan-language-ready',filter);release()}
 }
 function family(h){
  const fathers=[0,1,2,3,4,5,6,7,8,9,10,11,12,13,13,14,14,14,18,18,18,19,19,22,22,23,23,26,27,27,30,30,31,31,31,31]

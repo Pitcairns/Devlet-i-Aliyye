@@ -19,6 +19,10 @@ const exploreLocale=(()=>{
  }
  if(column>=0){
   const translations={
+   "Take turns answering the same six questions. Pass the device to the other player after the first round.":["Beantwortet nacheinander dieselben sechs Fragen. Gebt das Gerät nach der ersten Runde weiter.","أجيبا عن الأسئلة الستة نفسها بالتناوب. مرّر الجهاز إلى اللاعب الآخر بعد الجولة الأولى.","Répondez à tour de rôle aux six mêmes questions. Passez l’appareil à l’autre joueur après la première manche.","Responded por turnos a las mismas seis preguntas. Pasad el dispositivo al otro jugador tras la primera ronda.","同じ6問に交代で答えます。最初のラウンドが終わったら、端末を次のプレイヤーに渡してください。"],
+   "Online rooms are unavailable on this site.":["Auf dieser Seite gibt es keine Online-Spielräume.","غرف اللعب عبر الإنترنت غير متاحة في هذا الموقع.","Les salons en ligne ne sont pas disponibles sur ce site.","Este sitio no ofrece salas en línea.","このサイトではオンラインルームを利用できません。"],
+   "Unable to save. Check browser storage permissions and free space.":["Speichern fehlgeschlagen. Prüfe Speicherberechtigung und freien Speicherplatz.","تعذّر الحفظ. تحقق من إذن التخزين والمساحة المتاحة في المتصفح.","Enregistrement impossible. Vérifiez les autorisations de stockage et l’espace disponible.","No se pudo guardar. Comprueba los permisos de almacenamiento y el espacio disponible.","保存できません。ブラウザのストレージ権限と空き容量を確認してください。"],
+   "Saved on this device only.":["Nur auf diesem Gerät gespeichert.","تم الحفظ على هذا الجهاز فقط.","Enregistré uniquement sur cet appareil.","Guardado solo en este dispositivo.","この端末にのみ保存しました。"],
    "All":["Alle", "الكل", "Tout", "Todo", "すべて"],
    "Favourites":["Favoriten", "المفضلة", "Favoris", "Favoritos", "お気に入り"],
    "Sections":["Bereiche", "الأقسام", "Rubriques", "Secciones", "セクション"],

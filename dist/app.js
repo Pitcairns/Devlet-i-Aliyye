@@ -1,3 +1,5 @@
+// Pages serves the atlas without the optional account and match server.
+const staticAtlas=location.hostname.endsWith('.github.io')||location.protocol==='file:'
 const $=q=>document.querySelector(q), dialog=$('dialog'), view=$('#view'), reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
 const chapters=[
 ['1299','Kuruluş','Bir uç beyliğinin doğuşu','Osman Gazi’nin beyliği, 13. yüzyılın sonlarında Bizans sınırındaki Söğüt ve çevresinde gelişti. Bugün kuruluş yılı olarak anılan 1299, sonradan benimsenen simgesel bir tarihtir. İlk yılları anlatan kaynaklar sınırlı olduğu için tarihçiler farklı dönüm noktaları üzerinde durur.','1302’deki Bafeus (Koyunhisar) zaferi Osman Gazi’nin bölgedeki itibarını artırdı. Oğlu Orhan Bey’in 1326’da Bursa’yı almasıyla hanedan, ipek ticaretinin de canlandırdığı kalıcı bir yönetim merkezine kavuştu.'],
@@ -44,7 +46,7 @@ if(!paused)view.animate([{opacity:.3,transform:'translateY(7px)'},{opacity:1,tra
 document.addEventListener('click',e=>{let b=e.target.closest('[data-go]');if(b)openPage(b.dataset.go)})
 $('.exit').onclick=()=>dialog.close()
 dialog.onclick=e=>{if(e.target===dialog)dialog.close()}
-dialog.onclose=()=>{$('#savePlace').hidden=true;mode="";cleanup();cleanup=()=>{};syncMarch()}
+dialog.onclose=()=>{if(dialog.open)return;$('#savePlace').hidden=true;mode="";cleanup();cleanup=()=>{};syncMarch()}
 let paused=reduced
 let sound,master,playing=false,note=0
 let soundtrack=null
@@ -95,7 +97,7 @@ document.addEventListener('click',e=>{
 $('.pager .prev').onclick=()=>jump(page-1)
 $('.pager .next').onclick=$('#scroll').onclick=()=>jump(page+1)
 addEventListener('keydown',e=>{
- if(dialog.open||e.target.id==='soundSource'||e.altKey||e.ctrlKey||e.metaKey)return
+ if(dialog.open||e.defaultPrevented||e.target.closest?.('input,select,textarea,[contenteditable]')||e.altKey||e.ctrlKey||e.metaKey)return
  let delta={ArrowDown:1,ArrowRight:1,PageDown:1,ArrowLeft:-1,ArrowUp:-1,PageUp:-1}[e.key]
  if(delta){e.preventDefault();jump(clamp(page+delta,labels.length-1))}
 })

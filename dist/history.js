@@ -26,7 +26,7 @@ copies[1].querySelector('p').textContent=tr('Beylikten Cumhuriyet’e sekiz dön
 document.querySelector('meta[name=description]').content=tr('1299’dan 1938’e Osmanlı ve Cumhuriyet tarihini haritalar, belgeler ve 3D müzeyle keşfedin.','Explore Ottoman and Turkish history from 1299 to 1938 with interactive maps, documents and a 3D museum.')
 
 let rulerNo=0,eventNo=0,era=-1,phrase='',shown=events,mode='',scrollMark=0,fromProfile='',personNo=0
-const fold=s=>s.toLocaleLowerCase('tr').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ı/g,'i').replace(/mehmet/g,'mehmed').replace(/murat/g,'murad').replace(/ahmet/g,'ahmed').replace(/mahmut/g,'mahmud').replace(/bayezit/g,'bayezid')
+const fold=s=>s.toLocaleLowerCase('tr').replace(/[٠-٩۰-۹]/g,d=>String(d.charCodeAt(0)&15)).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ı/g,'i').replace(/mehmet/g,'mehmed').replace(/murat/g,'murad').replace(/ahmet/g,'ahmed').replace(/mahmut/g,'mahmud').replace(/bayezit/g,'bayezid')
 const seq=n=>String(n+1).padStart(2,'0')
 function picture(n){
  const x=(n%3)*50,y=Math.floor(n%9/3)*50
@@ -63,19 +63,25 @@ function catalogue(){
  <div class="results"><span id="amount" role="status"></span><button id="reset">Filtreleri temizle</button></div>
  <div class="reading" tabindex="0" role="region" aria-label="Olay listesi" id="eventList"></div></div>`
 }
+// Search both the underlying records and the words shown in the selected language.
+function searchText(values){
+ const words=values.filter(x=>x!=null)
+ const localized=exploreLocale.active?words.map(exploreLocale.text):[]
+ return fold(words.concat(localized).join(' '))
+}
 function filterList(){
  const terms=fold(phrase).split(/\s+/).filter(Boolean)
  shown=events.filter(e=>{
   const name=dynasty[e.r]?.name||'',p=periods[era]
   if(p&&e.period!==era)return false
-  let hay=fold([name,e.date,e.name,e.text,patronAliases[e.r]||'',...e.members.map(m=>people[m][0]),e.modern?'Cumhuriyet Republic Atatürk reform':e.iso?'Millî Mücadele Kurtuluş Savaşı':''].join(' '))
+  const hay=searchText([name,e.date,e.name,e.text,patronAliases[e.r]||'',...e.members.map(m=>people[m][0]),e.modern?'Cumhuriyet Republic Atatürk reform':e.iso?'Millî Mücadele Kurtuluş Savaşı':''])
   return terms.every(t=>hay.includes(t))
  })
  const strip=$('#eventList')
  const jump=$('#bioJump')
  jump.dataset.go=era===6?'people':'rulers'
  jump.textContent=era===6?'Kişiler':'Padişahlar'
- $('#amount').textContent=shown.length+(EN?(shown.length===1?' event':' events'):' olay')
+ $('#amount').textContent=exploreLocale.active?exploreLocale.local('Events')+' · '+shown.length.toLocaleString(chosenLanguage):shown.length+(EN?(shown.length===1?' event':' events'):' olay')
  $('#reset').hidden=era<0&&!phrase
  let last
  strip.innerHTML=shown.map(e=>{
@@ -111,10 +117,13 @@ function eventPage(id){
 }
 function navigateHistory(k){
  const prev=mode,old=mode==='king'?rulerNo:mode==='person'?personNo:eventNo
- if(!prev&&k==='chrono'){era=-1;phrase='';scrollMark=0}
+ // Only carry a filtered list into a detail opened from that list.
+ if((!prev&&k==='chrono')||(prev!=='chrono'&&/^event\d+$/.test(k))){
+  era=-1;phrase='';scrollMark=0;shown=events
+ }
  if(k==='republic'){era=7;scrollMark=0;phrase='';k='chrono'}
  if(k==='independence'){era=6;scrollMark=0;phrase='';k='chrono'}
- if(prev==='chrono'&&$('#eventList'))scrollMark=$('#eventList').scrollTop
+ if(prev==='chrono'&&k!=='chrono'&&$('#eventList'))scrollMark=$('#eventList').scrollTop
  if(k==='chrono')mode='chrono'
  else if(k==='people'||/^person\d+$/.test(k))mode='person'
  else if(k==='rulers'||k.startsWith('king'))mode='king'
@@ -134,8 +143,8 @@ function navigateHistory(k){
   $('#kingSelect').onchange=e=>openPage('king'+e.target.value)
  }else{
   const num=Number(k.match(/\d+/)[0])
-  fromProfile=k.startsWith('act')?(prev==='person'?'person'+personNo:'king'+rulerNo):''
-  if(fromProfile){phrase='';scrollMark=0;era=prev==='person'?6:-1;shown=prev==='person'?events.filter(e=>e.period===6):events}
+  fromProfile=k.startsWith('step')?fromProfile:k.startsWith('act')?(prev==='person'?'person'+personNo:'king'+rulerNo):''
+  if(k.startsWith('act')){phrase='';scrollMark=0;era=prev==='person'?6:-1;shown=prev==='person'?events.filter(e=>e.period===6):events}
   view.innerHTML=eventPage(k.startsWith('step')?shown[num].id:num)
  }
  view.querySelector('.toolbar').insertAdjacentHTML('afterbegin','<button class="hub-return" data-go="menu" aria-label="'+tr('Keşfet','Explore')+'"><span class="squares"></span></button>')
@@ -143,6 +152,9 @@ function navigateHistory(k){
  if(!dialog.open)dialog.showModal()
  if(mode==='chrono'){
   filterList()
+  const refresh=()=>{if(phrase)filterList()}
+  document.addEventListener('divan-language-ready',refresh)
+  cleanup=()=>document.removeEventListener('divan-language-ready',refresh)
   if(prev==='event'){
    const el=$('[data-go="event'+eventNo+'"]')
    if(el){el.setAttribute('aria-current','date');el.scrollIntoView?.({block:'center',behavior:'instant'})}
