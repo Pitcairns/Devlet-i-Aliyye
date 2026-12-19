@@ -145,8 +145,9 @@ function cinema(h){
  stage.ontouchend=e=>{if(!start)return;const x=start.clientX-e.changedTouches[0].clientX,y=start.clientY-e.changedTouches[0].clientY
  if(Math.abs(x)>60&&Math.abs(x)>Math.abs(y))cut(current+Math.sign(x))
  else if(Math.abs(y)>60&&stage.scrollHeight<=stage.clientHeight+1)cut(current+Math.sign(y))}
- status();cut(0)
- return ()=>{ended=true;soundtrack=null;speech.onended=speech.ontimeupdate=speech.onloadedmetadata=null;speech.pause();if(playing!==hadMusic)toggleAmbience()
+ const bookmark=edition.film()
+ status();cut(bookmark.index,bookmark.ratio)
+ return ()=>{edition.saveFilm(current,speech.currentTime/speech.duration);ended=true;soundtrack=null;speech.onended=speech.ontimeupdate=speech.onloadedmetadata=null;speech.pause();if(playing!==hadMusic)toggleAmbience()
  if(master&&playing)master.gain.setTargetAtTime(.65,sound.currentTime,.18)}
 }
 function records(h){

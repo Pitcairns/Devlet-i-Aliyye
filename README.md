@@ -12,6 +12,16 @@
 
 [Gezi rotaları](#gezi-rotaları) · [Koleksiyonlar ve atölyeler](#koleksiyonlar-ve-atölyeler) · [Proje yapısı](#proje-yapısı) · [Kaynaklar ve kullanım hakları](#kaynaklar-ve-kullanım-hakları)
 
+## [Yeni Deneyimler](https://pitcairns.github.io/Devlet-i-Aliyye/?bolum=experience)
+
+**Keşfet → Yeni Deneyimler** menüsünde 11 bölüm bir arada. Örneğin [Tarih Makinesi](https://pitcairns.github.io/Devlet-i-Aliyye/?bolum=experience&room=time) içinde 1876’yı seçip o yıl tahta çıkan hükümdarları inceleyin. Haritalar, dünya olayları ve ücret örnekleri kendi tarihlerine göre etiketlenir.
+
+- [Savaş atlası](https://pitcairns.github.io/Devlet-i-Aliyye/?bolum=experience&room=battles) yedi muharebede verilen kararları üç aşamada gösterir.
+- [Tarihte yürü](https://pitcairns.github.io/Devlet-i-Aliyye/?bolum=experience&room=walk) sekiz şematik 3B mekân sunar. [Eser laboratuvarında](https://pitcairns.github.io/Devlet-i-Aliyye/?bolum=experience&room=objects) temsili cep saatinin mekanizmasını ayırabilir, kadranı 4K çözünürlükte inceleyebilirsiniz. 3B için WebGL 2, sürükleyici görünüm için uyumlu bir WebXR cihazı gerekir.
+- [Oyun odasında](https://pitcairns.github.io/Devlet-i-Aliyye/?bolum=experience&room=games) yönetim kararları alabilir, bir caminin yapı öğelerini sıralayabilir veya bir arkadaşınızla yarışabilirsiniz. Doğrudan bağlantı yerel ağ ve tarayıcı desteğine bağlıdır. Davet kodunu yalnızca güvendiğiniz kişilerle paylaşın.
+- [Araştırma asistanı](https://pitcairns.github.io/Devlet-i-Aliyye/?bolum=experience&room=research) arşivden kaynaklı metinler getirir. Fotoğraf karşılaştırması cihazda yapılır ve yalnızca görsel benzerliği gösterir.
+- [Derslik ve ayarlardan](https://pitcairns.github.io/Devlet-i-Aliyye/?bolum=experience&room=class) çevrimdışı okuma paketini indirebilir, notlarınızı PDF olarak yazdırabilir ve defterinizi başka bir cihaza dosyayla aktarabilirsiniz. Ses, video ve bazı görseller için internet gerekir. Tarayıcı verilerini temizlemeden önce defterinizi dışa aktarın.
+
 ## Gezi rotaları
 
 Ana sayfayı kaydırarak veya yön tuşlarıyla sekiz ana bölüm arasında gezinebilirsiniz. **Keşfet** menüsünden tüm koleksiyonlara ulaşabilirsiniz.

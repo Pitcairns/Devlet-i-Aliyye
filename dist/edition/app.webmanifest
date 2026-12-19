@@ -1,0 +1,31 @@
+{
+  "name": "Devlet-i Aliyye • Tarih Atlası",
+  "short_name": "Tarih Atlası",
+  "lang": "tr",
+  "start_url": "../../?bolum=experience",
+  "scope": "../../",
+  "id": "../../",
+  "display": "standalone",
+  "theme_color": "#161511",
+  "background_color": "#161511",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "type": "image/png",
+      "sizes": "192x192",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "type": "image/png",
+      "sizes": "512x512",
+      "purpose": "any"
+    },
+    {
+      "src": "mark.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

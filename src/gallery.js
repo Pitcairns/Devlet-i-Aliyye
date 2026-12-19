@@ -8,3 +8,4 @@ import './globe.js'
 import './world.js'
 
 import './vault.js'
+import './journey.js'

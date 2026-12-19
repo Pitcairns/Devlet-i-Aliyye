@@ -11,6 +11,7 @@ function directory(h){
  const allLabel=tr('Tümü','All'),saved=tr('Favorilerim','Favourites')
  const kind=[allLabel,tr('Bölümler','Sections'),tr('Kişiler','People'),tr('Olaylar','Events'),tr('Belgeler','Documents')]
  const spotlight=[
+  ['experience','payitaht.webp','Bir yıl seç, bir şehre gir veya tarihin gidişini incele.',edition.lead,'Deneyimleri aç',edition.cta],
   ['istanbul','horizons/street.webp','Haliç’i 1453 öncesi ve sonrasıyla seyret.','See the Golden Horn before and after 1453.','Şehre gir','Enter the city'],
   ['hall','divan/models/foyer.webp','Salonlarda dolaş, eserleri yakından incele.','Walk the galleries and examine the objects up close.','Müzeyi gez','Visit the museum'],
   ['script','new/ink.webp','Harflerden başlayarak ilk kelimelerini oku.','Learn the letters and read your first words.','Atölyeye gir','Start reading'],
@@ -104,7 +105,7 @@ function directory(h){
   openPage(pool[Math.floor(Math.random()*pool.length)])
  }
 
- const aliases={
+ const aliases={experience:edition.search,
   ataturk:'atatürk ataturk gazi paşa nutuk',independence:'milli mücadele kurtuluş savaşı',
   hall:'3d 3b müze',museum:'3d 3b müze',vault:'müze eserler',worlds:'3d',
   rulers:'padişahlar sultanlar hanedan',palace:'topkapı sarayı',gamehub:'oyunlar',

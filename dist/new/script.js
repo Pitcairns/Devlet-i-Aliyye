@@ -57,6 +57,7 @@ const rows=`ا elif a/â اسم isim ad|name
 - - - باغ bağ bahçe|garden
 - - - اوردو ordu askerî kuvvet|army
 - - - آب âb su|water`.split('\n').map(s=>s.match(/^(\S+) (\S+) (\S+) (\S+) (\S+) (.+)\|(.+)$/).slice(1))
+window.ottomanLexicon=rows.map(r=>r.slice(3))
 const alphabet=rows.filter(v=>v[0]!='-')
 const known={ahmet:'احمد',ahmed:'احمد',mehmet:'محمد',mehmed:'محمد',muhammed:'محمد',mustafa:'مصطفى',kemal:'كمال',osman:'عثمان',ali:'على',ayşe:'عائشه',fatma:'فاطمه',fatih:'فاتح',zeynep:'زينب',selim:'سليم',süleyman:'سليمان',murat:'مراد',hasan:'حسن',hüseyin:'حسين',mahmud:'محمود',mahmut:'محمود',orhan:'اورخان',meryem:'مريم',elif:'الف',leyla:'ليلى',yusuf:'يوسف',emre:'امره',esra:'اسرا',deniz:'دڭز',sinan:'سنان',ibrahim:'ابراهيم',halil:'خليل',hatice:'خديجه'}
 const glyphs=Object.fromEntries([...'abcçdefgğhıijklmnoöprsştuüvyz'].map((c,i)=>[c,[...'ابجچدهفگغهییژكلمنووپرسشتووویز'][i]]))

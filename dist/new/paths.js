@@ -1,5 +1,6 @@
-const extensions={ataturk:openAtaturk,daily:dailyRoom,...divanGames.pages,vault:window.mountVault,worlds:worldsPage,compare:cityComparison,terrain:window.mountTerrain,hall:walkWorld,cities:walkWorld,build:walkWorld,books:readingRoom,voyage:routeBook,purse:pursePage,makam:makamRoom,music:musicPage,istanbul:window.mountIstanbul,globe:window.mountGlobe,album:myFamily,debates:questionsOfHistory,repair:conservation,study:academy,court:privateCourt,guide:guidePage,profile:profilePage,world:worldPage,stats:statistics,today:almanac,life:lifePage,council:councilPage,script:window.mountScript,palace:window.mountPalace,monuments:window.mountMonuments}
+const extensions={experience:edition.open,ataturk:openAtaturk,daily:dailyRoom,...divanGames.pages,vault:window.mountVault,worlds:worldsPage,compare:cityComparison,terrain:window.mountTerrain,hall:walkWorld,cities:walkWorld,build:walkWorld,books:readingRoom,voyage:routeBook,purse:pursePage,makam:makamRoom,music:musicPage,istanbul:window.mountIstanbul,globe:window.mountGlobe,album:myFamily,debates:questionsOfHistory,repair:conservation,study:academy,court:privateCourt,guide:guidePage,profile:profilePage,world:worldPage,stats:statistics,today:almanac,life:lifePage,council:councilPage,script:window.mountScript,palace:window.mountPalace,monuments:window.mountMonuments}
 const library=[...collection,
+ ['experience','Yeni Deneyimler',edition.title,'1299 – 1938'],
  ['ataturk','Mustafa Kemal Atatürk','Mustafa Kemal Atatürk','1881 – 1938'],
  ['daily','Saray ve gündelik yaşam','Court and daily life','7 bölüm','7 chapters'],
  ['gamehub','Tarih oyunları','History games','Görevler ve rütbeler','Missions and ranks'],
@@ -35,7 +36,7 @@ const library=[...collection,
  ['profile','Çalışma defterim','My notebook','Profil','Profile']
 ]
 const directoryGroups=[
- ['Yeni','New','hall cities books cinema purse voyage makam build music'],
+ ['Yeni','New','experience hall cities books cinema purse voyage makam build music'],
  ['Oyunlar','Games','gamehub vizier trade town lab duel'],
  ['Tarih','History','chrono republic independence world today map stats debates'],
  ['Kişiler','People','ataturk tree rulers court people masters album'],
