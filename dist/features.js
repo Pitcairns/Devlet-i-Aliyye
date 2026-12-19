@@ -63,44 +63,109 @@ function cinema(h){
  <div class="projection">
  <div class="cuts">${reels.map((x,i)=>`<button data-cut="${i}" aria-label="${x[EN?3:2]}">${x[0].slice(0,4)}</button>`).join('')}</div>
  <div class="mix"><div class="track"><time>0:00</time><input type="range" min="0" max="1" value="0" step=".01" aria-label="${tr('Sahne içinde ilerle','Seek in scene')}"><time>–:––</time></div>
- ${EN?'':'<select class="reader" aria-label="Anlatıcı"><option value="studio">Mehmet · Belgesel</option><option value="classic">Piper · Klasik</option></select>'}
+ <select class="reader" aria-label="${tr('Anlatıcı','Narrator')}">${EN?'':'<option value="studio">Mehmet · ElevenLabs</option>'}<option value="classic">Piper · ${tr('Klasik','Classic')}</option></select>
+ <button type="button" class="chooseSound">${tr('Ses dosyası','Audio file')}</button><input id="localReel" hidden type="file" accept="audio/*">
  <select class="rate" aria-label="${tr('Anlatım hızı','Narration speed')}">${rates.map(r=>`<option value="${r}">${r}×</option>`).join('')}</select></div>
- <div class="transport"><button class="prev round" aria-label="${tr('Önceki','Previous')}"><svg><use href="#next"/></svg></button><button id="voice"></button><button id="bed"></button><button class="next round" aria-label="${tr('Sonraki','Next')}"><svg><use href="#next"/></svg></button></div>
+ <div class="voiceNote" role="status"></div><div class="transport"><button class="prev round" aria-label="${tr('Önceki','Previous')}"><svg><use href="#next"/></svg></button><button id="voice"></button><button id="bed"></button><button class="next round" aria-label="${tr('Sonraki','Next')}"><svg><use href="#next"/></svg></button></div>
  </div></section>`
  const stage=$('.theatre'),voice=$('#voice'),bed=$('#bed')
  const sheet=$('.film-sheet'),cc=$('#cc')
  const seek=h.querySelector('.track input'),reader=h.querySelector('.reader'),speed=h.querySelector('.rate')
  speed.value=rate
  speed.onchange=()=>{
-  rate=Number(speed.value);speech.playbackRate=rate
+  rate=Number(speed.value);speech.playbackRate=rate;if(device()&&playingVoice)speak()
   try{localStorage.setItem('divan.rate',rate)}catch{}
  }
- if(reader){
-  reader.value=professional?'studio':'classic'
-  reader.onchange=()=>{
-   professional=reader.value==='studio'
-   try{localStorage.setItem('divan.narrator',reader.value)}catch{}
-   const fraction=speech.duration?speech.currentTime/speech.duration:0
-   cut(current,fraction)
+
+ const synth=window.speechSynthesis
+ const file=h.querySelector('#localReel'),notice=h.querySelector('.voiceNote')
+ let localURL,localChapter,localName,active,lines=[],part=0,ambience,devices=[],lastSaved=0
+ const device=()=>reader.value.startsWith('local:')
+ const custom=()=>reader.value==='file'
+ const lang=EN?'en':'tr'
+ function refresh(){
+  const previous=reader.value
+  devices=(synth?.getVoices()||[]).filter(v=>v.localService&&v.lang.toLowerCase().startsWith(lang))
+  reader.querySelectorAll('[data-voice]').forEach(x=>x.remove())
+  const add=(name,key,disabled=false)=>{
+   const o=new Option(name,key);o.disabled=disabled;o.dataset.voice='';reader.add(o)
+  }
+  devices.forEach(v=>add(tr('Cihaz · ','Device · ')+v.name,'local:'+v.voiceURI))
+  if(!devices.length)add(tr('Cihazda Türkçe ses yok','No local English voices'),'none',true)
+  if(localURL&&localChapter===current)add(localName,'file')
+  reader.value=previous
+  if(!reader.value)reader.value=professional?'studio':'classic'
+ }
+ function position(){
+  return device()?part/Math.max(1,lines.length):speech.duration?speech.currentTime/speech.duration:0
+ }
+ function save(){if(!ended&&!custom())edition.saveFilm(current,position())}
+ function cancel(){
+  if(!active)return
+  active.onend=active.onerror=null;active=null;synth.cancel()
+ }
+ function suspend(){speech.pause();cancel();playingVoice=false;status();save()}
+ function speak(){
+  cancel()
+  const v=devices.find(v=>'local:'+v.voiceURI===reader.value)
+  if(!v){suspend();notice.textContent=tr('Bu ses kullanılamıyor.','Voice unavailable.');return}
+  const msg=new SpeechSynthesisUtterance(lines[part])
+  active=msg;msg.voice=v;msg.lang=v.lang;msg.rate=rate
+  msg.onend=()=>{
+   if(ended||msg!==active)return
+   active=null
+   if(part+1>=lines.length){part=0;finishScene();return}
+   part++;subtitle();save();speak()
+  }
+  msg.onerror=()=>{if(msg===active){active=null;suspend();notice.textContent=tr('Cihaz sesi başlatılamadı.','Local voice unavailable.')}}
+  synth.speak(msg)
+ }
+ function atmosphere(){
+  ambience?.close();ambience=null
+  if(playing&&window.AudioContext){
+   try{ambience=edition.soundscape([0,2,4,1,2,3][current]);ambience.turn(current%2?-.9:.9)}catch{}
   }
  }
- seek.oninput=()=>{if(speech.duration){speech.currentTime=+seek.value;subtitle()}}
- let captions=true,prior=false
- function subtitle(){
- const line=$('#caption p')
- if(!line)return
- seek.value=speech.currentTime||0
- seek.previousElementSibling.textContent=stamp(speech.currentTime||0)
- const cues=professional?narratorCues[current]:filmCues[+EN][current]
- const text=captions?(speech.currentTime||playingVoice?cues.filter(x=>x[0]<=speech.currentTime).at(-1)?.[1]:reels[current][EN?5:4]):''
- if(line.dataset.line!==text){line.dataset.line=text;line.textContent=text}
+ reader.value=professional?'studio':'classic'
+ refresh();synth?.addEventListener('voiceschanged',refresh)
+ window.addEventListener('pagehide',save)
+ reader.onchange=()=>{
+  const fraction=speech.duration?speech.currentTime/speech.duration:0
+  professional=reader.value==='studio'
+  if(!device()&&!custom())try{localStorage.setItem('divan.narrator',reader.value)}catch{}
+  cut(current,device()||custom()||speech.src.startsWith('blob:')?0:fraction)
  }
- speech.ontimeupdate=subtitle
+ file.onchange=()=>{
+  const f=file.files[0]
+  if(!f)return
+  if(localURL)URL.revokeObjectURL(localURL)
+  save();localURL=URL.createObjectURL(f);localChapter=current;localName=f.name;file.value='';refresh()
+  reader.value='file';reader.onchange()
+ }
+ seek.oninput=()=>{
+  if(device()){part=+seek.value;if(playingVoice)speak()}
+  else if(speech.duration)speech.currentTime=+seek.value
+  subtitle();save()
+ }
+ function subtitle(){
+  const line=h.querySelector('#caption p')
+  if(!line||ended)return
+  seek.value=device()?part:speech.currentTime||0
+  seek.previousElementSibling.textContent=device()?String(part+1):stamp(speech.currentTime||0)
+  const cues=professional?narratorCues[current]:filmCues[+EN][current]
+  const text=!captions?'':device()?lines[part]:custom()||(!playingVoice&&!speech.currentTime)?reels[current][EN?5:4]:cues.filter(x=>x[0]<=speech.currentTime).at(-1)?.[1]||''
+  if(line.dataset.line!==text){line.dataset.line=text;line.textContent=text}
+  if(ambience)ambience.turn((current%2?-1:1)*(.9-1.8*position()))
+  if(Date.now()-lastSaved>1600&&playingVoice){save();lastSaved=Date.now()}
+ }
+ let captions=true,prior=false
+
+ h.querySelector('.chooseSound').onclick=()=>file.click()
  cc.onclick=()=>{captions=!captions;cc.setAttribute('aria-pressed',captions);subtitle()}
  $('#fileOpen').onclick=()=>{
  const doc=documentsData[[0,0,1,3,7,4][current]]
  prior=playingVoice
- if(playingVoice){playingVoice=false;speech.pause();status()}
+ if(playingVoice)suspend()
  sheet.hidden=false
  const why=tr(['Kuruluş döneminden çok sonra yazılan bu berat, yönetim kadrolarının nasıl atandığına örnek verir.','Fetihten bir kuşak sonra Rumeli’de bir eyalet yöneticisinin nasıl atandığını gösterir.','Kanûnî’den yedi yıl önce çizilen harita, saray çevresindeki denizcilik bilgisini yansıtır.','Çanakkale muharebeleri sırasında yürürlükte olan anayasanın ilk metnidir.','Atatürk, Samsun’a çıkışını sekiz yıl sonra bu metinde anlattı.','Cumhuriyet’ten önce Büyük Millet Meclisinin çalışmasına bir örnek.'],['This later patent illustrates the developing administration, long after the founding.','A provincial appointment in Rumelia a generation after the conquest.','Made seven years before Süleyman’s accession, the map reflects Ottoman maritime knowledge.','The original text of the constitution in force, as amended, during the Dardanelles campaign.','Atatürk recalled the landing in Samsun eight years later.','A glimpse of the Grand National Assembly at work before the Republic.'])[current]
  sheet.innerHTML=`<button class="return-film">‹ ${tr('Belgesel','Documentary')}</button><img src="${doc.img}" alt="${EN?doc.enTitle:doc.title}"><div><small>${tr('Bağlam belgesi','Related document')} · ${doc.year}</small><h3>${EN?doc.enTitle:doc.title}</h3><p>${why}</p><p>${EN?doc.enInfo:doc.info}</p><a target="_blank" rel="noopener" href="${doc.source}">${tr('Kaynak','Source')} ↗</a></div>`
@@ -113,30 +178,60 @@ function cinema(h){
  bed.textContent='♫  '+(playing?tr('Müziği kapat','Mute music'):tr('Müzik','Music'))
  bed.setAttribute('aria-pressed',playing)
  }
- const sing=()=>{playingVoice=true;status();subtitle();speech.play().catch(e=>{if(ended||e.name==='AbortError')return;playingVoice=false;status();voice.textContent=tr('Tekrar dene','Try again')})}
+
+ function finishScene(){
+  if(!custom()&&current<5){cut(current+1);return}
+  playingVoice=false;status();subtitle();save()
+ }
+ function failed(){
+  if(ended)return
+  playingVoice=false;status()
+  notice.textContent=tr('Ses açılamadı. Başka bir dosya veya anlatıcı seç.','Audio unavailable. Choose a different file or voice.')
+ }
+ function sing(){
+  playingVoice=true;status();subtitle()
+  if(device()){speak();return}
+  speech.play().catch(e=>{if(e.name!=='AbortError')failed()})
+ }
  function cut(i,fraction=0){
- current=(i+6)%6
- const x=reels[current]
- soundtrack=current;note=0
- h.querySelectorAll('.stills img').forEach((el,j)=>{el.classList.toggle('on',j===current);el.style.transitionDuration=paused?'0s':'.85s'})
- h.querySelectorAll('[data-cut]').forEach((el,j)=>el.setAttribute('aria-current',j===current?'step':'false'))
- $('#caption').innerHTML=`<div class="kicker">${seq(current)} / 06　·　${x[0]}</div><h3>${x[EN?3:2]}</h3><p>${x[EN?5:4]}</p>`
- if(!paused&&$('#caption').animate)$('#caption').animate([{opacity:0,transform:'translateY(12px)'},{opacity:1,transform:'none'}],{duration:650})
- speech.pause();seek.disabled=true;seek.value=0;seek.nextElementSibling.textContent='–:––'
- speech.onloadedmetadata=()=>{
-  if(ended||!Number.isFinite(speech.duration))return
-  seek.max=speech.duration;seek.disabled=false;seek.nextElementSibling.textContent=stamp(speech.duration)
-  if(fraction>0&&fraction<1)speech.currentTime=speech.duration*fraction
-  subtitle()
+  cancel();speech.pause();speech.ontimeupdate=speech.onloadedmetadata=speech.onerror=null
+  current=(i+6)%6
+  if(custom()&&current!==localChapter){reader.value=EN?'classic':'studio';professional=!EN}
+  refresh()
+  const x=reels[current]
+  lines=x[EN?5:4].match(/[^.!?]+[.!?]?/g).map(s=>s.trim()).filter(Boolean)
+  part=0
+  soundtrack=current;note=0;atmosphere()
+  stage.dataset.chapter=String(current)
+  stage.style.setProperty('--wash',['#d8883650','#954f2144','#ecb74044','#30466980','#42738266','#f5b56640'][current])
+  h.querySelectorAll('.stills img').forEach((el,j)=>{el.classList.toggle('on',j===current);el.style.transitionDuration=paused?'0s':'.85s'})
+  h.querySelectorAll('[data-cut]').forEach((el,j)=>el.setAttribute('aria-current',j===current?'step':'false'))
+  h.querySelector('#caption').innerHTML=`<div class="kicker">${seq(current)} / 06　·　${x[0]}</div><h3>${x[EN?3:2]}</h3><p>${x[EN?5:4]}</p>`
+  seek.disabled=true;seek.value=0;seek.nextElementSibling.textContent='–:––'
+  notice.textContent=custom()?tr('Bu bölümde yerel ses çalınır. Dosya yüklenmez. Metin eşzamanlı değildir.','Local audio for this chapter only. No upload. Text is not synced.'):device()?tr('Cihaz sesi · cümle cümle ilerle','Device voice · seek by sentence'):''
+  if(device()){
+   speech.removeAttribute('src');speech.load()
+   part=Math.floor(fraction*lines.length)
+   seek.disabled=false;seek.max=lines.length-1;seek.step=1;seek.nextElementSibling.textContent=String(lines.length)
+  }else{
+   speech.onloadedmetadata=()=>{
+    if(ended||!Number.isFinite(speech.duration))return
+    seek.max=speech.duration;seek.step=.01;seek.disabled=false;seek.nextElementSibling.textContent=stamp(speech.duration)
+    if(fraction>0&&fraction<1)speech.currentTime=speech.duration*fraction
+    subtitle()
+   }
+   speech.onerror=failed
+   speech.src=custom()?localURL:'sounds/'+(professional?'narrator':EN?'film-en':'film')+current+'.mp3'
+   speech.defaultPlaybackRate=rate;speech.playbackRate=rate
+   speech.ontimeupdate=subtitle
+  }
+  if(!sheet.hidden){sheet.hidden=true;prior=false}
+  subtitle();if(playingVoice)sing()
  }
- speech.src='sounds/'+(professional?'narrator':EN?'film-en':'film')+current+'.mp3'
- speech.defaultPlaybackRate=rate;speech.playbackRate=rate
- if(!sheet.hidden){sheet.hidden=true;prior=false}
- subtitle();if(playingVoice)sing()
- }
- speech.onended=()=>{if(current<5)cut(current+1);else{playingVoice=false;status()}}
- voice.onclick=()=>{if(playingVoice){speech.pause();playingVoice=false;status()}else sing()}
- bed.onclick=()=>{toggleAmbience();status()}
+ speech.onended=finishScene
+ voice.onclick=()=>playingVoice?suspend():sing()
+ bed.onclick=()=>{toggleAmbience();atmosphere();status()}
+
  $('.theatre .prev').onclick=()=>cut(current-1);$('.theatre .next').onclick=()=>cut(current+1)
  h.querySelectorAll('[data-cut]').forEach(el=>el.onclick=()=>cut(+el.dataset.cut))
  h.onkeydown=e=>{if(!sheet.hidden||e.target.closest('input,select'))return;if(['ArrowDown','ArrowUp','ArrowRight','ArrowLeft'].includes(e.key)){e.preventDefault();cut(current+(['ArrowDown','ArrowRight'].includes(e.key)?1:-1))}}
@@ -147,7 +242,10 @@ function cinema(h){
  else if(Math.abs(y)>60&&stage.scrollHeight<=stage.clientHeight+1)cut(current+Math.sign(y))}
  const bookmark=edition.film()
  status();cut(bookmark.index,bookmark.ratio)
- return ()=>{edition.saveFilm(current,speech.currentTime/speech.duration);ended=true;soundtrack=null;speech.onended=speech.ontimeupdate=speech.onloadedmetadata=null;speech.pause();if(playing!==hadMusic)toggleAmbience()
+ return ()=>{save();ended=true;cancel();ambience?.close()
+ window.removeEventListener('pagehide',save);synth?.removeEventListener('voiceschanged',refresh)
+ if(localURL)URL.revokeObjectURL(localURL)
+ h.onkeydown=null;speech.onerror=null;soundtrack=null;speech.onended=speech.ontimeupdate=speech.onloadedmetadata=null;speech.pause();if(playing!==hadMusic)toggleAmbience()
  if(master&&playing)master.gain.setTargetAtTime(.65,sound.currentTime,.18)}
 }
 function records(h){

@@ -25,7 +25,7 @@ function ataturkRoom(h,en){
   <article><div class="mk-years">1881 <i></i> 1938</div>
   <h3>Mustafa Kemal<br><em>Atatürk</em></h3>
   <p>${t('Selânik’te bir okul sırasından Türkiye Cumhuriyeti’nin ilk cumhurbaşkanlığına. Kendi yazıları, fotoğrafları ve Meclis kayıtlarıyla bir yaşam.','From a school desk in Salonika to the first presidency of the Republic of Turkey. A life in his writings, photographs and parliamentary records.')}</p>
-  <div class="mk-actions">${nav('hayati',0,t('Hayatını keşfet','Explore his life')+' →','mk-primary')}${nav('album',1,t('Fotoğraf albümü','Photo album')+' ↗')}</div>
+  <div class="mk-actions"><a class="mk-primary" href="${location.pathname}?bolum=experience&amp;room=ata&amp;lang=${encodeURIComponent(chosenLanguage)}">${t('Atatürk arşivi ve 3B geziler','Atatürk archive and 3D tours')} →</a>${nav('hayati',0,t('Hayatını keşfet','Explore his life')+' →','mk-primary')}${nav('album',1,t('Fotoğraf albümü','Photo album')+' ↗')}</div>
   </article>${nav('album',1,'Nationaal Archief · 1925–1938 ↗','mk-sign')}</section>
   <div class="mk-index"><div class="mk-heading"><h4>${t('Bölümler','Chapters')}</h4><small>${count} / ${pages.length} ${t('yazı açıldı','essays opened')}</small>${rk?nav(rk,story[rk].findIndex(x=>x[0]===last),t('Kaldığım yer','Resume')+' ↗'):''}</div>
   <input id="mk-find" type="search" autocomplete="off" placeholder="${t('Atatürk bölümünde ara · Örn. Hatay','Search this collection · e.g. Hatay')}" aria-label="${t('Atatürk bölümünde ara','Search the Atatürk collection')}" aria-controls="mk-hits">

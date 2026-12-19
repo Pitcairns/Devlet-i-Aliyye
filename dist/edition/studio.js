@@ -192,9 +192,9 @@ const edition=(()=>{
   }
   q('select').onchange=show;show()
  }
- function photos(h,q){
+ function cityArchive(h,q){
   const cities=towns.map(x=>x[+EN]).concat('İstanbul')
-  h.innerHTML=`${choose(cities,titles[5])}<div id="proof"></div><p>${t('Aynı şehirde farklı tarihlerde çekilen görüntüler ve gravürler. Bakış açıları ve konumlar değişebilir.','Images and engravings from different years in each city. Viewpoints and locations may differ.')}</p>${go('compare')}`
+  h.innerHTML=`${choose(cities,titles[5],'oldCities')}<div id="proof"></div><p>${t('Aynı şehirde farklı tarihlerde çekilen görüntüler ve gravürler. Bakış açıları ve konumlar değişebilir.','Images and engravings from different years in each city. Viewpoints and locations may differ.')}</p>${go('compare')}`
   function show(){
    const i=+q('select').value,b=recentViews[i],a=documentsData[cityPlates[i]??documentsData.findIndex(x=>x.img==='documents/p5.webp')]
    q('#proof').innerHTML=`<div class="ed-proof"><img src="worlds/photo${i}.webp" alt="${esc(b[+EN])}"><img src="${a.img}" alt="${esc(a[EN?'enTitle':'title'])}"><i></i><b>${a.year}</b><b>${b[2]}</b><input type="range" min="0" max="100" value="50" aria-label="${titles[5]}"></div>
@@ -203,12 +203,302 @@ const edition=(()=>{
   }
   q('select').value=9;q('select').onchange=show;show()
  }
+
+ const collection='edition/collection/'
+ function credit(k){
+  const [name,lic,url,src]=historicalFiles[k]
+  const mode=k==='film5'?'MP3':k.startsWith('film')?'MP4':'WebP'
+  return `<small>${link(src,esc(name||'Wikimedia Commons'))} · ${url?link(url,lic):lic==='Public domain'?t('Kamu malı','Public domain'):esc(lic)} · ${mode}</small>`
+ }
+ function photos(h,q){
+  const pairs=[
+   ['Galata Köprüsü','Galata Bridge','a5','1890–1900','altb4',2023],
+   ['Taksim Meydanı','Taksim Square','c0',1930,'d2',2023],
+   ['Sultanahmet · Dikilitaş','Sultanahmet · Obelisk','e2','≈ 1854','f0',2022],
+   ['Üsküdar · Kız Kulesi','Üsküdar · Maiden’s Tower','g0','1900–1920','g1',2018],
+   ['İzmir · Kordon','İzmir · Waterfront','i0',1900,'altj4',2017],
+   ['Ankara · Ulus','Ankara · Ulus','altk2',1922,'kk0',2022],
+   ['Bursa · Ulu Cami','Bursa · Grand Mosque','mm0',1896,'altm2',2023],
+   ['Edirne · Selimiye','Edirne · Selimiye','o1',1930,'p2',2016],
+   ['Selanik · Beyaz Kule','Thessaloniki · White Tower','q3','< 1919','r0',2023],
+   ['Çanakkale · Seddülbahir','Gallipoli · Seddülbahir','s2','≈ 1915','sed0',2023]
+  ]
+  h.innerHTML=`<div class="ed-actions"><button id="older" aria-label="${t('Önceki','Previous')}">←</button>${choose(pairs.map(p=>p[+EN]),titles[5])}<button id="newer" aria-label="${t('Sonraki','Next')}">→</button><button id="fitPair" aria-pressed="false">${t('Tam kare','Full frames')}</button></div><div id="proof"></div><p>${t('Ortadaki çizgiyi sürükle veya ok tuşlarını kullan. Çekim açıları farklıdır. Tam kare seçeneği iki fotoğrafı kırpmadan gösterir.','Drag the divider or use the arrow keys. Viewpoints differ. Full frames shows both photographs without cropping.')}</p><details><summary>${t('Diğer şehirler ve gravürler','More cities and engravings')}</summary><section id="morePairs"></section></details>`
+  const menu=q('#pickOne')
+  function show(step=0){
+   const i=(+menu.value+step+pairs.length)%pairs.length
+   menu.value=i
+   const pair=pairs[i],name=pair[+EN], [,,a,y,b,z]=pair
+   const photo=(k,date)=>`<img alt="${name} · ${esc(String(date))}" src="${collection}${k}.webp">`
+   q('#proof').innerHTML=`<div class="ed-proof">${photo(b,z)}${photo(a,y)}<i></i><b>${esc(String(y))}</b><b>${z}</b><input type="range" min="0" max="100" value="50" aria-label="${name}"></div><div class="ed-grid"><div>${credit(a)}</div><div>${credit(b)}</div></div>`
+   const bar=q('input'),panel=q('.ed-proof')
+   bar.oninput=()=>panel.style.setProperty('--pos',bar.value+'%')
+   bar.onpointerdown=e=>{if(e.button===0){bar.setPointerCapture(e.pointerId);shift(e)}}
+   function shift(e){
+    const r=bar.getBoundingClientRect()
+    bar.value=Math.round((e.clientX-r.left)*100/r.width);bar.oninput()
+   }
+   bar.onpointermove=e=>{if(bar.hasPointerCapture(e.pointerId))shift(e)}
+  }
+  q('#fitPair').onclick=e=>e.currentTarget.setAttribute('aria-pressed',q('#proof').classList.toggle('whole'))
+  q('#older').onclick=()=>show(-1);q('#newer').onclick=()=>show(1);menu.onchange=()=>show();show()
+  const more=q('#morePairs')
+  q('details').ontoggle=()=>{if(!more.children.length)cityArchive(more,s=>more.querySelector(s))}
+ }
  function films(h,q){
-  const b=film()
-  h.innerHTML=`<button id="resume">${t('Devam et','Resume')} · ${reels[b.index][EN?3:2]} · ${Math.floor(b.ratio*100)}% →</button><div class="ed-posters">${reels.map(([d,img,a,b],i)=>`<button data-film="${i}"><img src="${img}.webp" alt=""><span>${d}</span>${t(a,b)}</button>`).join('')}</div>`
+  const b=film(),x=reels[b.index],pct=Math.round(b.ratio*100)
+  h.innerHTML=`<div class="ed-cover screen"><img src="${x[1]}.webp" alt=""><article><small>${x[0]}　/　${seq(b.index)} · 06</small><h3>${x[EN?3:2]}</h3><button id="resume">▷　${b.ratio?t('Devam et','Resume')+' · '+pct+'%':t('İzle','Watch')}</button></article></div>
+  ${[0,3].map(n=>`<h4>${n?t('Cepheden Cumhuriyet’e','From the front to the Republic'):t('Beylikten imparatorluğa','From principality to empire')}</h4><div class="ed-posters">${reels.slice(n,n+3).map(([d,img,a,b],i)=>`<button data-film="${n+i}"><img src="${img}.webp" alt=""><span>${seq(n+i)}　·　${d}　▷</span>${t(a,b)}</button>`).join('')}</div>`).join('')}`
   q('#resume').onclick=()=>openPage('cinema')
   h.querySelectorAll('[data-film]').forEach(btn=>btn.onclick=()=>{selected={index:+btn.dataset.film,ratio:0};openPage('cinema')})
  }
+ function relief(points,idx,route=false){
+  const xy=points.map(([,lon,lat])=>[(lon+12)*16,(56-lat)*20])
+  const xs=xy.map(a=>a[0]),ys=xy.map(a=>a[1])
+  const px=route?17:50,py=route?21:43,w=Math.max(...xs)-Math.min(...xs)+2*px,hh=Math.max(...ys)-Math.min(...ys)+2*py
+  const x0=Math.min(...xs)-px,y0=Math.min(...ys)-py
+
+  const pins=xy.map(v=>[...v])
+  const gap=.099*w
+  for(let pass=0;pass<14;pass++){
+   pins.forEach((a,i)=>pins.slice(i+1).forEach(b=>{
+    const dx=b[0]-a[0],dy=b[1]-a[1],d=Math.hypot(dx,dy)
+    if(d>=gap||!d)return
+    const ratio=(gap-d)/d*.5
+    a[0]-=dx*ratio;a[1]-=dy*ratio;b[0]+=dx*ratio;b[1]+=dy*ratio
+   }))
+  }
+  const leaders=pins.map(([x,y],j)=>`<line x1="${x}" y1="${y}" x2="${xy[j][0]}" y2="${xy[j][1]}" stroke="#ffdfaa" stroke-width="1"/><circle cx="${xy[j][0]}" cy="${xy[j][1]}" r="1.5" fill="#ffdfaa"/>`).join('')
+
+  const line=xy.slice(0,idx+1)
+  return `<div class="relief" style="aspect-ratio:${w}/${hh}" dir="ltr"><svg viewBox="${x0} ${y0} ${w} ${hh}" aria-hidden="true"><path d="${window.divanCoast}" fill="#475847" stroke="#97835f" stroke-width=".65"/>
+  ${route&&idx>0?`<polyline points="${line.join(' ')}" fill="none" stroke="#ffdfaa" stroke-width="2"/><path class="inkRoute" pathLength="1" d="M${xy[idx-1]} L${xy[idx]}" stroke="#eb9953" stroke-width="3"/>`:''}${leaders}</svg>
+  ${pins.map(([x,y],j)=>`<button data-pin="${j}" aria-label="${idx<0?seq(j):points[j][0]}" aria-pressed="${j===idx}" style="left:${100*(x-x0)/w}%;top:${100*(y-y0)/hh}%">${j+1}</button>`).join('')}</div>`
+ }
+
+
+ function ata(h,q){
+  const sections=t(['Hayatı ve tanıklıklar','Kitaplar ve kenar notları','Askerî eğitim','Cepheler atlası','Kişisel eşyalar · 3B','Özgün ses ve film','El yazıları','İnkılaplardan önce ve sonra','Yurt gezileri','Çankaya ve Dolmabahçe · 3B','10 Kasım','Anıtkabir’in inşası','Doğru bilinen yanlışlar'],['Life and testimony','Books and annotations','Military education','Fronts atlas','Personal objects · 3D','Original sound and film','Handwriting','Before and after reforms','Journeys','Çankaya and Dolmabahçe · 3D','10 November','Building Anıtkabir','Myths and evidence'])
+  h.innerHTML=`<div class="ed-actions">${choose(sections,'Atatürk','sectionAta')}<button id="nextAta">${t('Sonraki','Next')} →</button>${go('ataturk',t('Ana sergi','Main exhibit'))}</div><div class="ed-folio"></div>`
+  const out=q('.ed-folio'),find=s=>out.querySelector(s),menu=q('#sectionAta')
+  const src=k=>link(ataReading[k][1],ataReading[k][0])
+  const plate=k=>{const f=ataPhotos.find(r=>r.key===k);return `<img class="ed-photo" src="ata/${k}.webp" alt="${esc(f.title[+EN])}"><small>${link(f.url,f.credit+' · '+f.license)}</small>`}
+  const column=(list,ref)=>`<div class="ed-grid"><aside>${plate('0-2')}</aside><article>${list.map(([a,b,c])=>`<h4>${a}</h4><p>${t(b,c)}</p>`).join('')}<small>${ref}</small></article></div>`
+  let release
+  function read(){
+   release?.();release=null
+   const k=+menu.value
+   out.innerHTML=''
+   if(k===0){release=biography(out,find);return}
+   if(k===1)out.innerHTML=column([
+    ['Rıza Nur · Türk Tarihi, II, s. 8','Uygurlara ayrılan sayfada heykel ve mimarlığın gelişimine ilişkin paragrafın kenarında Atatürk’ün okuma işareti var.','He marked the passage on sculpture and architecture among the Uyghurs.'],
+    ['Türk Tarihi, III, s. 131','Selçuklu yapılarındaki figürleri anlatan cümlenin altını çizdi. “Koç başları” sözlerine ayrıca dikkat çekti.','He underlined the sentence on figures in Seljuk buildings and singled out the words “rams’ heads”.'],
+    ['Ahmet Refik · Umumi Tarih, s. 622','Turfan kazılarındaki sanat buluntularını anlatan paragrafı işaretledi. Kâğıt ve deri üzerine yazılmış renkli kitaplara özellikle dikkat çekti.','He marked the passage on art found at Turfan, highlighting illustrated books on paper and leather.'],
+    [t('Tarihsiz çalışma defteri','Undated notebook'),'Eski mezar taşları ve heykel geleneği üzerine çalışırken “Bunlara balbal denir” diye not aldı. Alıntının ilk kaynağı kesin olarak bilinmiyor.','While studying sculpture and burials he wrote “These are called balbal.” His immediate source remains uncertain.']
+   ],link('https://katalog.marmara.edu.tr/veriler/yordambt/cokluortam/2A/66d5a8edf2edc.pdf#page=58',t('Okuma izleri ve defter · fotoğraf 15–16','Reading marks and notes · figs. 15–16'))+' · '+src('book'))
+   if(k===2)out.innerHTML=column([
+    ['1893–1895 · Selânik','Askerî Rüştiye’de matematiğe ilgi duydu. Matematik öğretmeni Mustafa Bey’in ona Kemal adını verdiği anlatılır.','He studied mathematics at the military middle school. His teacher Mustafa is credited with giving him the name Kemal.'],
+    ['1896–1898 · Manastır','Askerî İdadi’de Ömer Naci ile dostluğu edebiyata ilgisini artırdı. Fransızcasını geliştirdi.','Friendship with Ömer Naci at military high school deepened his interest in literature. He developed his French.'],
+    ['1899–1902 · Harbiye','İstanbul’da Harp Okulunu piyade teğmeni olarak bitirdi.','In Istanbul he graduated from the Military Academy as an infantry lieutenant.'],
+    ['1902–1905 · Erkân-ı Harbiye','Kurmay yüzbaşı olarak mezun oldu ve Şam’daki 5. Orduya atandı.','He qualified as a staff captain and joined the Fifth Army in Damascus.']
+   ],src('edu'))
+   if(k===3||k===8){release=routes(out,find,k===8);return}
+   if([4,9,11].includes(k)){release=models(out,find,k);return}
+   if(k===5){
+    const files=[[5,'1930 · Atatürk & Joseph C. Grew',t('Orman Çiftliği’nde kabul · özgün ses','Forest Farm reception · original soundtrack')],[11,'1934 · İnönü',t('Şah’ın ziyareti · sesli','Visit of the Shah · sound')],[2,'1937 · Ülkü',t('Alfabe çalışması · sessiz','Alphabet lesson · silent')],[7,t('1930’lar · Anadolu','1930s · Anatolia'),t('Yurt gezisi · sessiz','Provincial visit · silent')]]
+    out.innerHTML=`<small>${t('Wikimedia Commons · Arşiv filmlerinden dönüştürülen kopyalar. Her kaydın özgün dosyasını kaynak bağlantısından açabilirsin.','Wikimedia Commons · Converted copies of archive films. Follow the credits to see the originals.')}</small><div class="ed-grid clips">${files.map(([j,title,d])=>`<article><h4>${title}</h4><p>${d}</p>${j===5?`<audio aria-label="${title}" src="${collection}grew.mp3" preload="metadata" controls></audio>`:`<video aria-label="${title}" controls playsinline preload="metadata" src="${collection}clip${j}.mp4"></video>`}${credit('film'+j)}</article>`).join('')}</div><p>${link('https://filmmirasim.ktb.gov.tr/tr/film/10--yil-nutku-3','Film Mirasım · 10. Yıl Nutku')}</p>`
+    const players=[...out.querySelectorAll('audio,video')]
+    const restore=playing
+    players.forEach(a=>a.onplay=()=>{players.forEach(b=>{if(a!==b)b.pause()});if(playing)toggleAmbience()})
+    release=()=>{players.forEach(a=>{a.onplay=null;a.pause()});if(restore&&!playing)toggleAmbience()}
+   }
+   if(k===6)out.innerHTML=`<div class="ed-grid">${[['note1',t('Dil üzerine · 2 Eylül 1930','On language · 2 September 1930')],['note4','Sümerbank']].map(([key,title])=>`<article><h4>${title}</h4><a href="${collection}${key}.webp" target="_blank" rel="noopener"><img class="ed-photo" src="${collection}${key}.webp" alt="${title}"></a>${credit(key)}</article>`).join('')}</div><p>${src('civ')}</p>`
+   if(k===7){
+    const rows=[
+     [1924,'Tevhid-i Tedrisat','Farklı idarelere bağlı okullar','Eğitim kurumlarının Maarif Vekâletine bağlanması','Schools under separate authorities','Schools brought under the Ministry of Education'],
+     [1926,t('Medeni Kanun','Civil Code'),'Dinî topluluklara göre değişen aile hukuku','Medeni nikâh ve tek eşlilik esası','Family law varied between religious communities','Civil marriage and monogamy'],
+     [1928,t('Harfler','Alphabet'),'Arap harflerine dayanan Osmanlı yazısı','Latin kökenli Türk harfleri ve Millet Mektepleri','Arabic-based Ottoman script','Latin-based alphabet and national schools'],
+     [1934,t('Siyasi haklar','Political rights'),'Kadınlar belediye seçimlerine katılabiliyordu','Kadınlar milletvekili seçme ve seçilme hakkını kazandı','Women could vote in municipal elections','Women gained the right to vote and stand for parliament']
+    ]
+    out.innerHTML=rows.map(([y,n,a,b,c,d])=>`<h4>${y} · ${n}</h4><div class="ed-grid"><p><small>${t('Önce','Before')}</small>${t(a,c)}</p><p><small>${t('Sonra','After')}</small>${t(b,d)}</p></div>`).join('')+src('reforms')
+   }
+   if(k===10){
+    const restore=playing
+    out.innerHTML=`<div class="ed-grid remembrance"><aside>${plate('0-1')}</aside><article><small>1881 — 1938</small><h3>10 ${t('Kasım','November')}<br>09.05</h3><button>${t('Bir dakikalık saygı duruşu','One minute of silence')}</button><p role="status"></p></article></div>`
+    let timer
+    function stop(){clearInterval(timer);timer=null;if(restore&&!playing)toggleAmbience()}
+    find('button').onclick=()=>{
+     if(timer){stop();read();return}
+     if(playing)toggleAmbience()
+     const until=Date.now()+60000
+     find('button').textContent=t('Bitir','End')
+     timer=setInterval(()=>{const n=Math.ceil((until-Date.now())/1000);find('[role=status]').textContent=n>0?n+' s':t('Saygı ve özlemle','In remembrance');if(n<=0){stop();find('button').textContent=t('Tekrar','Repeat')}},240)
+    }
+    release=stop
+   }
+   if(k===12)out.innerHTML=[
+    [t('19 Mayıs kesin doğum günü mü?','Was he born on 19 May?'),t('1881 yılı biliniyor. Gün ve ay kesinleşmiş değil. 19 Mayıs simgesel bir tarihtir.','The year is 1881. The day and month remain unknown. 19 May is symbolic.'),'bio'],
+    [t('Nutuk 1919’da mı okundu?','Was Nutuk delivered in 1919?'),t('Anlatı 19 Mayıs 1919’da başlar. Konuşma 15–20 Ekim 1927’de yapıldı.','The account opens on 19 May 1919. The speech was delivered on 15–20 October 1927.'),'nutuk'],
+    [t('1938’de Anıtkabir’e mi defnedildi?','Was he buried at Anıtkabir in 1938?'),t('İlk kabri Ankara Etnografya Müzesi’ndeydi. Anıtkabir’e 10 Kasım 1953’te nakledildi.','His first tomb was in the Ethnography Museum. He was transferred on 10 November 1953.'),'burial']
+   ].map(([a,b,r],j)=>`<details ${j?'':'open'}><summary>${a}</summary><p>${b}</p><small>${src(r)}</small></details>`).join('')
+  }
+  menu.onchange=read
+  q('#nextAta').onclick=()=>{menu.selectedIndex=(menu.selectedIndex+1)%sections.length;read()}
+  const now=new Date()
+  const tabs=['life','books','school','fronts','items','media','notes','reforms','routes','tours','memory','construction','facts']
+  const chosen=tabs.indexOf(new URLSearchParams(location.search).get('tab'))
+  if(chosen>=0)menu.value=chosen
+  else if(now.getMonth()===10&&now.getDate()===10)menu.value=10
+  read();return ()=>release?.()
+ }
+
+
+ function routes(host,q,travel){
+  const battles=[
+   ['Tobruk · Derne',22.64,32.76,'1911–12',t('Trablusgarp · İtalyan çıkarmalarına karşı yerel direnişin örgütlenmesine katıldı.','Tripolitania · He helped organise resistance to the Italian landings.')],
+   ['Bolayır · Edirne',26.76,40.52,'1912–13',t('Balkan savaşları · Akdeniz Boğazı Kuvayı Mürettebesi kurmay heyetinde görev aldı.','Balkan Wars · Staff responsibilities in the Dardanelles defence force.')],
+   ['Arıburnu · Anafartalar',26.28,40.24,'1915',t('Çanakkale · 19. Tümen komutanı olarak Arıburnu’nda, ardından Anafartalar Grup Komutanı olarak savaştı.','Gallipoli · He led the 19th Division at Arıburnu and later commanded the Anafartalar Group.')],
+   ['Muş · Bitlis',41.49,38.74,'1916',t('Kafkas cephesi · 16. Kolordu komutasında Muş ve Bitlis’i geri aldı.','Caucasus · The XVI Corps under his command retook Muş and Bitlis.')],
+   ['Nablus',35.26,32.22,'1918',t('Filistin · 7. Ordu komutanı olarak kuvvetlerini Şeria üzerinden kuzeye çekti.','Palestine · He withdrew the Seventh Army north across the Jordan.')],
+   ['Halep',37.16,36.2,'1918',t('Suriye · Halep’in kuzeyinde savunma hattı kurdu. Mondros sonrasında Yıldırım Orduları Grup Komutanlığına getirildi.','Syria · He established a defensive line north of Aleppo and assumed command of the Yıldırım Army Group after Mudros.')],
+   ['Sakarya · Polatlı',32.14,39.58,'1921',t('Batı cephesi · Başkomutan olarak Sakarya Meydan Muharebesi’ni yönetti.','Western front · He led the Battle of Sakarya as commander-in-chief.')],
+   ['Kocatepe · Dumlupınar',29.98,38.86,'1922',t('Batı cephesi · Büyük Taarruz Kocatepe’de başladı. 30 Ağustos’ta Başkomutanlık Meydan Muharebesi kazanıldı.','Western front · The Great Offensive opened at Kocatepe. The decisive battle was won on 30 August.')]
+  ]
+  const paths=[
+   [['Samsun',36.34,41.29,t('19 Mayıs','19 May')],['Havza',35.67,40.97,t('25 Mayıs','25 May')],['Amasya',35.83,40.65,t('12 Haziran','12 June')],['Erzurum',41.27,39.9,t('3 Temmuz','3 July')],['Sivas',37.02,39.75,t('2 Eylül','2 September')],['Ankara',32.85,39.94,t('27 Aralık','27 December')]],
+   [['Ankara',32.85,39.94],['Çankırı',33.62,40.6],['Kastamonu',33.78,41.38],['İnebolu',33.76,41.98],['Küre',33.71,41.8],['Devrekâni',33.84,41.6]],
+   [['Sinop',35.15,42.03],['Samsun',36.34,41.29],['Amasya',35.83,40.65],['Tokat',36.55,40.32],['Sivas',37.02,39.75],['Kayseri',35.48,38.73],['Ankara',32.85,39.94]]
+  ]
+  const refs=[ataReading.milli[1],'https://www.ataturkansiklopedisi.gov.tr/detay/9712/Mustafa-Kemal-Atat%C3%BCrk%E2%80%99%C3%BCn-Kastamonu-Gezisi','https://ataturkansiklopedisi.gov.tr/bilgi/harf-devrimi/?pdf=3622#page=2']
+  const names=t(['1919 · Millî Mücadele','1925 · Kastamonu gezisi','1928 · Harf Devrimi'],['1919 · National struggle','1925 · Kastamonu tour','1928 · Alphabet reform'])
+  let path=0,i=0,timer
+  host.innerHTML=`${travel?choose(names,t('Gezi','Journey'),'tour'):''}<div class="ed-grid"><aside></aside><article></article></div>`
+  function halt(){clearInterval(timer);timer=null}
+  function draw(){
+   const list=travel?paths[path]:battles,[name,,,date,story]=list[i]
+   q('aside').innerHTML=relief(list,i,travel)+`<small>${travel?t('Seçilmiş duraklar düz çizgilerle bağlanır.','Selected stops are connected by straight lines.'):t('Her harekât için bir temsilî odak işaretlendi.','Each marker represents one theatre or operation.')}</small>`
+   q('article').innerHTML=`<small>${seq(i)} / ${list.length}　·　${date?(travel?'1919 · ':'')+date:names[path]}</small><h3>${name}</h3>${story?`<p>${story}</p>`:''}${choose(list.map(x=>x[0]),t('Konum','Location'),'mark')}<div class="ed-actions"><button id="advance">${t('İlerle','Next')} →</button>${travel?`<button id="ride">${timer?t('Durdur','Stop'):t('Rotayı oynat','Play route')}</button>`:''}</div>${link(travel?refs[path]:ataReading.bio[1],t('Kaynak','Source'))}`
+   function focus(n){halt();i=n%list.length;draw()}
+   host.querySelectorAll('[data-pin]').forEach(btn=>btn.onclick=()=>focus(+btn.dataset.pin))
+   q('#mark').value=i;q('#mark').onchange=e=>focus(+e.target.value)
+   q('#advance').onclick=()=>focus(i+1)
+   if(travel)q('#ride').onclick=()=>{
+    if(timer){halt();draw();return}
+    if(i===list.length-1)i=0
+    timer=setInterval(()=>{if(++i===list.length-1)halt();draw()},1700);draw()
+   }
+  }
+  if(travel)q('#tour').onchange=e=>{halt();i=0;path=+e.target.value;draw()}
+  draw();return halt
+ }
+ function models(host,q,k){
+  const lab=k===4,build=k===11
+  const info=lab?[
+   [-1,t('Cep saati','Pocket watch'),t('10 Ağustos 1915’te Conkbayırı’nda bir şarapnel parçası Mustafa Kemal’in cebindeki saati parçaladı. Model, bir cep saatinin iç katmanlarını gösterir.','At Chunuk Bair on 10 August 1915 shrapnel struck his pocket watch. Explore the layers of a period watch.')],
+   [-2,t('Baston','Cane'),t('Müzelerde korunan bastonlarının sap, bilezik ve gövde ayrıntılarını incele.','Explore the handle, collar and shaft typical of his surviving canes.')],
+   [-3,t('Tespih','Prayer beads'),t('Tanelerin dizilişini, imameyi ve püskülü döndürerek incele.','Rotate to inspect the beads, terminal piece and tassel.')]
+  ]:build?[
+   [7,'1944–1945',t('Rasattepe düzleştirildi. Aslanlı Yol’un istinat duvarları yapıldı.','Rasattepe was levelled and the retaining walls built.')],
+   [7,'1945–1950',t('Mozole temelleri ve taşıyıcı yapı yükseldi. Çevredeki binaların yapımına başlandı.','Foundations, structural work and adjoining buildings took shape.')],
+   [7,'1950',t('Yaklaşım yolları, tören meydanı, basamaklar ve taş kaplamalar üzerinde çalışıldı.','Crews worked on access roads, paving, steps and stone facing.')],
+   [7,'1950–1953',t('Şeref Holü ve çevre düzenlemesi tamamlandı. Naaş 10 Kasım 1953’te taşındı.','The Hall of Honour and landscaping were completed. The transfer took place on 10 November 1953.')]
+  ]:[
+   [5,'Çankaya',t('1921’den 1932’ye kadar kullanılan bağ evi.','The vineyard house served as a residence from 1921 to 1932.')],
+   [8,'Çankaya · '+t('Çalışma odası','Study'),t('Köşk hem konut hem çalışma mekânıydı. Kütüphane ve çalışma masasına yaklaş.','The house doubled as an office. Move towards the library and desk.')],
+   [9,'Çankaya · '+t('Yemek odası','Dining room'),t('Sofra sohbetlerinde siyaset, dil ve tarih tartışılırdı.','Dinner discussions touched on politics, language and history.')],
+   [6,'Dolmabahçe',t('1927’de İstanbul’a döndüğünde sarayda kaldı.','He stayed at the palace on his return to Istanbul in 1927.')],
+   [10,'Dolmabahçe · '+t('Muayede Salonu','Ceremonial Hall'),t('Devlet törenlerinin yapıldığı salonda yüksek sütunlara ve avizeye bak.','Look at the columns and chandelier of the ceremonial hall.')],
+   [11,'Dolmabahçe · 71',t('Atatürk 10 Kasım 1938 sabahı saat 09.05’te bu odada hayata veda etti.','Atatürk died in this room at 9.05 a.m. on 10 November 1938.')]
+  ]
+  let item,amb,i=0,angle=0
+  function stop(){item?.dispose();item=null;amb?.close();amb=null}
+  function draw(){
+   stop()
+   angle=0
+   const [id,title,copy]=info[i]
+   const url=build?'https://www.anitkabir.tsk.tr/02_insaasi/insaat_asamalari.html':lab?i?'https://akmb.gov.tr/wp-content/uploads/2025/07/12-asli-sagiroglu-nevin-melisa-gundogdu-1.pdf':'https://www.anitkabir.tsk.tr/03_muzeler/panoramalar_ve_yagli_boya_tablolar.html':i<3?'https://okuldisiogrenme.eba.gov.tr/mekan-detay/cumhurbaskanligi-ataturk-muze-kosku-1937':'https://www.tursab.org.tr/apps/OldFiles/yayin/95/kasim_tursab_95_551233.pdf#page=10'
+   host.innerHTML=`<div class="ed-grid"><aside><canvas class="memory3" tabindex="0" aria-label="${title}"></canvas><div class="ed-actions">${[-2,-1,1,2].map((n,j)=>`<button data-step="${n}" aria-label="${t(['Sola','Yaklaş','Uzaklaş','Sağa'],['Left','Closer','Further','Right'])[j]}">${['↶','＋','−','↷'][j]}</button>`).join('')}${id===-1?`<button id="gears">${t('Katmanlar','Layers')}</button>`:''}<button aria-pressed="false" id="space">♫ ${t('Ortam','Ambience')}</button></div></aside><article>
+   <small>${seq(i)} / ${info.length}　·　${t('Temsili 3B model · ölçeksiz','Illustrative 3D model · not to scale')}</small><h3>${title}</h3><p>${copy}</p>${choose(info.map(x=>x[1]),t('Görünüm','View'),'scene')}<div class="ed-actions"><button id="stepScene">${t('İlerle','Next')} →</button>${link(url,t('Kaynak','Source'))}</div></article></div>`
+   q('#scene').value=i;q('#scene').onchange=e=>{i=+e.target.value;draw()}
+   q('#stepScene').onclick=()=>{i=(i+1)%info.length;draw()}
+   try{item=window.openDiorama(q('canvas'),id,i)}catch{
+    q('aside').innerHTML=`<img class="caseFile" src="${collection}m${k}-${i}.jpg" alt="${title}"><p>${t('3B görünüm için WebGL gerekiyor.','The model requires WebGL.')}</p>`;return
+   }
+   host.querySelectorAll('[data-step]').forEach(b=>b.onclick=()=>{const n=+b.dataset.step;item.move(n);if(Math.abs(n)===2)angle-=n*.15;amb?.turn(angle)})
+   if(id===-1)q('#gears').onclick=e=>{e.currentTarget.classList.toggle('split');item.split(+e.currentTarget.classList.contains('split'))}
+   q('#space').onclick=e=>{if(amb){amb.close();amb=null}else amb=soundscape(lab?3:build?7:[5,3,4,6,0,1][i]);e.currentTarget.setAttribute('aria-pressed',!!amb)}
+  }
+  draw();return stop
+ }
+
+
+ function dailyTerm(box){
+  const day=dateSeed(),[answer,hint,gloss]=dailyWords[day%dailyWords.length]
+  const saved=get('terms',{})||{}
+  const valid=s=>typeof s==='string'&&s.length===answer.length&&/^[A-ZİĞŞÇÖÜ]+$/.test(s)
+  const tries=saved.day===day&&Array.isArray(saved.list)?saved.list.filter(valid).slice(0,5):[]
+  const at=s=>box.querySelector(s)
+  function score(word){
+   const rest=answer.split('')
+   const marks=[...word].map((c,i)=>{if(c===rest[i]){rest[i]=null;return '✓'}return ''})
+   return [...word].map((c,i)=>{
+    const j=rest.indexOf(c)
+    if(!marks[i]&&j>=0){marks[i]='↔';rest[j]=null}
+    return `<b>${c}<small>${marks[i]||'–'}</small></b>`
+   }).join('')
+  }
+  function draw(){
+   const solved=tries.includes(answer),done=solved||tries.length>=5
+   box.innerHTML=`<div class="ed-grid"><aside><small>${t('Günün tarih terimi','Daily Turkish term')} · ${tries.length}/5</small><h3>${t(hint,gloss)}</h3><p>${answer.length} ${t('harf · sözcüğü tahmin et','letters · guess the Turkish word')}</p>
+    ${done?`<h4>${solved?'✓ ':''}${answer}</h4><small>${t('Yeni terim İstanbul saatiyle gece yarısında.','New term at midnight in Istanbul.')}</small>`:`<form class="ed-actions"><input class="guessTerm" name="term" autocomplete="off" lang="tr" maxlength="${answer.length}" aria-label="${t('Tahmin','Guess')}" required><button>${t('Dene','Try')}</button></form><p role="status"></p>`}</aside>
+    <article><p>${t('✓ Doğru yerde　↔ Başka yerde　– Yok','✓ In place　↔ Elsewhere　– Absent')}</p>${tries.map(w=>`<div class="termLine" dir="ltr">${score(w)}</div>`).join('')}</article></div>`
+   if(!done)at('form').onsubmit=e=>{
+    e.preventDefault()
+    const w=at('input').value.trim().toLocaleUpperCase('tr')
+    if(!valid(w)||tries.includes(w)){at('[role=status]').textContent=t('Aynı uzunlukta farklı bir sözcük dene.','Try another word of the indicated length.');return}
+    tries.push(w);set('terms',{day,list:tries});draw();at('input')?.focus()
+   }
+  }
+  draw()
+ }
+ function fieldGame(box,game,done){
+  const shuffle=a=>a.map(v=>[Math.random(),v]).sort((a,b)=>a[0]-b[0]).map(x=>x[1])
+  const pick=a=>shuffle(a).slice(0,5)
+  const labels=t(['Bir beylerbeyinin atanması','Okyanus kıyılarının haritalanması','Tuzla işçileri için vergi kararı','İlk Osmanlı anayasasının ilanı','Meclis çalışma yılının açılması','Millî marşın resmî yayımı','Millî Mücadele basını','Samsun’a çıkışın Nutuk’ta anlatılması'],['A provincial appointment','Charting ocean coasts','Taxes on salt workers','The first Ottoman constitution','Opening of a parliamentary year','Official publication of the national anthem','The national struggle in the press','Recounting the landing at Samsun in Nutuk'])
+  const docs=documentsData.slice(0,8).map((d,j)=>({img:d.img,year:d.year,src:d.source,title:EN?d.enTitle:d.title,clue:EN?d.enModern:d.modern,info:EN?d.enInfo:d.info,event:labels[j]}))
+  const photos=ataPhotos.filter(x=>/^(?:\d\d\.){0,2}\d{4}$/.test(x.date)).map(x=>({img:'ata/'+x.key+'.webp',year:+x.date.slice(-4),src:x.url,title:x.title[+EN]}))
+  const bank=game===1?docs:[...docs,...photos],rounds=game===7?shuffle([...pick(docs).slice(0,2),...pick(photos).slice(0,3)]):pick(docs)
+  const points=[['İzmir',27.14,38.43],['Ankara',32.85,39.94],['Selânik',22.94,40.62],['Şam',36.29,33.51],['Kahire',31.23,30.04],['Saraybosna',18.42,43.86],['Trabzon',39.72,41],['İstanbul',28.98,41.01],['Halep',37.16,36.2],['Erzurum',41.27,39.9]]
+  const places=game===8?[points[0],points[3],points[4],points[5],points[6]]:[points[1],points[2],points[4],points[8],points[9]]
+  const regions=t(['Aydın Vilayeti · İzmir','Şam','Kahire','Bosna Vilayeti · Saraybosna','Trabzon Vilayeti · Trabzon'],['Aydın Vilayet · İzmir','Damascus','Cairo','Bosnia Vilayet · Sarajevo','Trabzon Vilayet · Trabzon'])
+  const hints=t(['İç Anadolu’da, Kızılırmak’ın batısında','Ege’nin kuzey kıyısında','Nil üzerinde, deltanın güney ucunda','Şam’ın kuzeyinde, Anadolu’nun güneyinde','Doğu Anadolu’da, en doğudaki işaret'],['Central Anatolia, west of the Kızılırmak','Northern Aegean coast','On the Nile at the head of the delta','North of Damascus, south of Anatolia','Eastern Anatolia, the easternmost marker'])
+  const order=shuffle([0,1,2,3,4]),loot=pick(samples.map((_,j)=>j))
+  let turn=0,score=0
+  function ask(){
+   if(turn===5){done(score);return}
+   const target=order[turn],d=rounds[turn],doc=game===1,map=game===2||game===8
+   const label=row=>doc?row.event:row.year
+   const opts=shuffle([label(d),...shuffle([...new Set(bank.map(label))].filter(x=>x!==label(d))).slice(0,3)])
+   const choices=opts.map((a,j)=>`<button data-guess="${j}" class="ed-row" ${doc?'disabled':''}>${a}</button>`).join('')
+   const clues=doc?`<details class="evidence"><summary>${t('İpucunu incele','Inspect clue')}</summary><p>${d.clue}</p><small>${d.year} · ${d.title}</small></details>`:''
+   box.innerHTML=`<small>${seq(turn)} / 05　·　${score} ${t('doğru','correct')}</small><div class="ed-grid"><aside>${map?relief(places,-1):`<img class="caseFile" src="${d.img}" alt="${t('Arşiv görüntüsü','Archive image')}">`}</aside><article>
+   ${map?game===8?`<h4>${regions[target]}</h4><p>${t('Şehri veya vilayet merkezini haritada işaretle.','Mark the city or provincial capital on the map.')}</p>`:`<h4>${sampleNames[loot[turn]]}</h4><p>${hints[target]}</p><small>${t('Kurgusal saklama yerini seç.','Pick the fictional hiding place.')}</small>`:`<h4>${doc?t('Belge hangi olaya ışık tutuyor?','What does this document record?'):t('Hangi yıl?','Which year?')}</h4>${clues}${choices}`}
+   <div role="status"></div></article></div>`
+   const buttons=[...box.querySelectorAll(map?'[data-pin]':'[data-guess]')]
+   if(doc)box.querySelector('details').ontoggle=()=>{if(box.querySelector('.evidence[open]'))buttons.forEach(b=>b.disabled=false)}
+   buttons.forEach((b,j)=>b.onclick=()=>{
+    const right=map?target:opts.indexOf(label(d))
+    buttons.forEach(x=>x.disabled=true);buttons[right].setAttribute('aria-pressed','true')
+    if(j===right)score++
+    const out=box.querySelector('[role=status]')
+    out.innerHTML=`<p>${j===right?'✓':'×'} ${map?places[target][0]:d.year+' · '+link(d.src,d.title)}</p>${game===2?`<img class="found" src="vault/${samples[loot[turn]]}.webp" alt="${sampleNames[loot[turn]]}">`:doc?`<p>${d.info}</p>`:''}<button>${t('İlerle','Continue')} →</button>`
+    out.querySelector('button').onclick=()=>{turn++;ask()}
+    if(doc)box.querySelector('details').ontoggle=null
+   })
+  }
+  ask()
+ }
+
  function court(h,q){
   const categories=t(['Taht ve aile','Sarayda özel hayat','Devlet adamları','Bilim, denizcilik ve mimari','Tuğralar ve belgeler'],['Throne and family','Private lives','Statesmen','Science, sea and architecture','Monograms and documents'])
   const figures=[
@@ -236,7 +526,7 @@ const edition=(()=>{
  }
 
 
- function ata(h,q){
+ function biography(h,q){
   const stops=[['Selânik',22.94,40.64],['Manastır',21.33,41.03],['Şam',36.29,33.51],['Sofya',23.32,42.7],['Gelibolu',26.27,40.27],['Muş',41.49,38.74],['Samsun',36.34,41.29],['Sivas',37.02,39.75],['Ankara',32.85,39.94],['Dumlupınar',29.98,38.86],['Ankara',32.85,39.94],['Çankaya',32.86,39.89],['Ankara',32.85,39.94],['Dolmabahçe',29,41.03]]
   const rows=[...ataStory.life,...ataStory.ideas,...ataStory.personal]
   h.innerHTML=`${choose(rows.map(r=>r[1]+' · '+r[4]),titles[4])}<div class="ed-grid"><aside></aside><article></article></div>
@@ -315,7 +605,15 @@ const edition=(()=>{
 
 
  const dailyWords=[
- ['AKÇE','Gümüş para','Silver currency'],['BERAT','Görev veya imtiyaz belgesi','Patent of office'],['TUĞRA','Padişahın işareti','Sultan’s monogram'],['DİVAN','Devlet işlerinin görüşüldüğü kurul','Imperial council'],['ÇİNİ','Sırlı bezeme levhası','Glazed decorative tile'],['KAFTAN','Uzun dış giysi','Long outer robe'],['FERMAN','Hükümdar buyruğu','Imperial edict'],['LONCA','Esnaf teşkilatı','Craft guild'],['SANCAK','Bayrak ve yönetim birimi','Banner and province'],['KADIRGA','Kürekli savaş gemisi','Oared warship'],['YAZMA','Elle çoğaltılan kitap','Handwritten volume'],['VAKIF','Geliri bir amaca ayrılan kurum','Charitable foundation']
+ ['AKÇE','Gümüş para','Silver currency'],['BERAT','Görev veya imtiyaz belgesi','Patent of office'],['TUĞRA','Padişahın işareti','Sultan’s monogram'],['DİVAN','Devlet işlerinin görüşüldüğü kurul','Imperial council'],['ÇİNİ','Sırlı bezeme levhası','Glazed decorative tile'],['KAFTAN','Uzun dış giysi','Long outer robe'],['FERMAN','Hükümdar buyruğu','Imperial edict'],['LONCA','Esnaf teşkilatı','Craft guild'],['SANCAK','Bayrak ve yönetim birimi','Banner and province'],['KADIRGA','Kürekli savaş gemisi','Oared warship'],['YAZMA','Elle çoğaltılan kitap','Handwritten volume'],['VAKIF','Geliri bir amaca ayrılan kurum','Charitable foundation'],
+ ['MEDRESE','Yüksek dinî eğitim kurumu','College of religious learning'],['SİPAHİ','Atlı asker','Cavalry soldier'],['KETHÜDA','Bir topluluğun işlerini yürüten vekil','Steward or guild representative'],
+ ['RUMELİ','Osmanlı’nın Avrupa’daki toprakları','Ottoman lands in Europe'],['İMARET','Yemek dağıtılan hayır kurumu','Public kitchen'],['MEHTER','Osmanlı askerî müzik topluluğu','Ottoman military band'],
+ ['MİNYATÜR','Yazma eserlerde ince işçilikli resim','Illustration in a manuscript'],['TİMAR','Hizmet karşılığında ayrılan vergi geliri','Tax revenue assigned for service'],['KADI','Mahkemede hüküm veren görevli','Judge'],
+ ['SALTANAT','Hükümdarlık makamı','Sovereign rule'],['VEZİR','Divanda görev alan üst düzey devlet adamı','High minister of the imperial council'],['ELÇİ','Devletini başka bir ülkede temsil eder','Diplomatic envoy'],
+ ['SADRAZAM','Padişahın başvekili','Grand vizier'],['ARŞIN','Eski uzunluk ölçüsü','Old unit of length'],['OKKA','Eski ağırlık ölçüsü','Old unit of weight'],
+ ['TERSANE','Gemi inşa edilen yer','Shipyard'],['DARPHANE','Sikke basılan yer','Mint'],['SEFER','Ordunun çıktığı askerî yolculuk','Military campaign'],
+ ['HATTAT','Güzel yazı sanatçısı','Calligrapher'],['TEZHİP','Altınla el yazması süsleme sanatı','Manuscript illumination'],['HİSAR','Savunma amaçlı kale','Fortress'],
+ ['ENDERUN','Sarayın iç teşkilatı ve okulu','Inner palace school'],['KERVAN','Birlikte yol alan tüccar kafilesi','Travelling group of merchants'],['MECLİS','Temsilcilerin karar aldığı kurul','Assembly of representatives']
  ]
  const dateSeed=()=>Math.floor(Date.parse(new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Istanbul'}))/86400000)
 
@@ -388,7 +686,7 @@ const edition=(()=>{
 
 
  function games(h,q){
-  const names=t(['İmparatorluğu yönet','Tarih dedektifi','Kayıp eserler','Mimarın çırağı','Kervan yolları','Günün kelimesi','Bu kim?','Hangi yıl?','Harita yarışması','İki cihazda yarış'],['Rule the empire','History detective','Lost objects','Architect’s apprentice','Caravan routes','Daily word','Who is this?','Which year?','Map challenge','Two-device quiz'])
+  const names=t(['İmparatorluğu yönet','Tarih dedektifi','Kaybolan eserler','Mimar Sinan’ın çırağı','Osmanlı tüccarı','Günün tarih terimi','Bu kim?','Hangi yıl?','Harita yarışması','İki cihazda yarış'],['Rule the empire','History detective','Lost objects','Architect’s apprentice','Caravan routes','Daily word','Who is this?','Which year?','Map challenge','Two-device quiz'])
   h.innerHTML=`${choose(names,titles[7])}<section id="playground"></section><div class="ed-actions">${go('gamehub')}${go('duel')}</div>`
   const box=q('#playground')
   let end
@@ -426,28 +724,17 @@ const edition=(()=>{
    if(game===4){
     box.innerHTML=`<img class="ed-banner" alt="" src="${'sea'}.webp"><h3>${names[game]}</h3><p>${t('Alım satım yaparak 180 akçeye ulaş.','Trade your way to 180 akçe.')}</p>${go('trade',t('Başla','Start'))}`;return
    }
-   if(game===5){
-    const day=dateSeed(),[word,a,b]=dailyWords[day%dailyWords.length]
-    let hits=get('word',{}),letters=hits.day===day&&typeof hits.letters==='string'?hits.letters:''
-    function guess(){
-     const hidden=[...word].map(x=>letters.includes(x)?x:'_').join(' '),tries=6-[...letters].filter(x=>!word.includes(x)).length
-     const done=tries<=0||!hidden.includes('_')
-     box.innerHTML=`<small>${t('Kalan hata hakkı','Mistakes left')} · ${tries}</small><h3>${done?word:hidden}</h3><p>${t(a,b)}</p>${done?t('Yarın yeni bir kelime var.','A new word tomorrow.'): `<div class="ed-actions">${[...'ABCÇDEFGĞHIİJKLMNOÖPRSŞTUÜVYZ'].map(x=>`<button ${letters.includes(x)?'disabled':''}>${x}</button>`).join('')}</div>`}`
-     box.querySelectorAll('button').forEach(b=>b.onclick=()=>{letters+=b.textContent;set('word',{day,letters});guess()})
-    }
-    guess();return
-   }
+   if(game===5)return dailyTerm(box)
+   if([1,2,7,8].includes(game))return fieldGame(box,game,n=>{score=n;finish()})
    if(game===9){end=peer(box);return}
    const shuffle=arr=>arr.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1])
-   const sites=[['Bursa',29.06,40.19],['İzmir',27.14,38.43],['Ankara',32.85,39.94],['Selânik',22.94,40.62],['Edirne',26.56,41.68],['Şam',36.29,33.51],['Kahire',31.23,30.04],['Kudüs',35.23,31.78],['Saraybosna',18.42,43.86],['İstanbul',28.98,41.01]]
-   const bank=game===1?documentsData.slice(0,8):game===2?samples:game===6?dynasty:game===7?events:sites
-   const label=j=>game===1?bank[j][EN?'enTitle':'title']:game===2?sampleNames[j]:game===6?bank[j].name:game===7?bank[j].year:bank[j][0]
+   const bank=dynasty,label=j=>bank[j].name
    const pool=shuffle(bank.map((_,j)=>j))
    function turn(){
     if(i===5)return finish()
     const n=pool[i],a=bank[n]
     const picks=shuffle([n,...shuffle(pool.filter(j=>label(j)!==label(n)&&pool.find(k=>label(k)===label(j))===j)).slice(0,3)])
-    const prompt=game===1?`<p>${a[EN?'enModern':'modern']}</p>`:game===2?`<img class="ed-crop" alt="?" src="vault/${a}.webp">`:game===6?`${picture(n)}<p>${a.years} · ${t('Temsili portre','Illustrative portrait')}</p>`:game===7?`<h4>${a.name}</h4>`:geo(a[1],a[2],'?')
+    const prompt=picture(n)+'<p>'+a.years+' · '+t('Temsili portre','Illustrative portrait')+'</p>'
     box.innerHTML=`<small>${seq(i)} / 05　·　${score} ${t('doğru','correct')}</small><div class="ed-grid"><div>${prompt}</div><article>${picks.map(j=>`<button class="ed-row" data-guess="${j}">${label(j)}</button>`).join('')}<div role="status"></div></article></div>`
     box.querySelectorAll('[data-guess]').forEach(b=>b.onclick=()=>{
      box.querySelectorAll('[data-guess]').forEach(x=>x.disabled=true)
@@ -556,7 +843,9 @@ const edition=(()=>{
  function objects(h,q){return showroom(h,q,true)}
  function soundscape(id){
   const audio=new AudioContext(),level=audio.createGain()
-  const pan=audio.createStereoPanner()
+  const pan=audio.createPanner()
+  pan.panningModel='HRTF'
+  pan.positionZ.value=-1
   pan.connect(level);level.connect(audio.destination)
   level.gain.setValueAtTime(0,audio.currentTime)
   level.gain.linearRampToValueAtTime(.14,audio.currentTime+1)
@@ -578,7 +867,10 @@ const edition=(()=>{
   }
   tone()
   const repeat=setInterval(tone,5400+id*170)
-  return {turn:yaw=>pan.pan.setTargetAtTime(Math.sin(yaw),audio.currentTime,.12),close:()=>{clearInterval(repeat);audio.close()}}
+  return {turn:yaw=>{
+   pan.positionX.setTargetAtTime(Math.sin(yaw),audio.currentTime,.12)
+   pan.positionZ.setTargetAtTime(-Math.cos(yaw),audio.currentTime,.12)
+  },close:()=>{clearInterval(repeat);audio.close()}}
  }
 
  function showroom(h,q,lab){
@@ -751,6 +1043,6 @@ const edition=(()=>{
    else status(t('Tarayıcının paylaşım veya menü düğmesinden “Ana ekrana ekle” seçeneğini kullan.','Choose Add to Home Screen from your browser menu or share sheet.'))
   }
  }
- return {open,film,saveFilm,title,lead,cta,search}
+ return {open,film,saveFilm,soundscape,title,lead,cta,search}
 
 })()

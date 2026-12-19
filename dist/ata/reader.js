@@ -53,14 +53,15 @@ function ataturkAudio(en){
  function mount(h,key,text){
   const play=h.querySelector('#mk-read'),box=h.querySelector('.mk-voice')
   const hasTrack=!en&&recorded.has(key)
-  if(!hasTrack&&!canSpeak){play.hidden=true;return ()=>{}}
-  let mode=hasTrack?'record':'device',state='idle',player=null,voice=null,utterance=null,queue=[],destroyed=false
+  let localURL
+  let mode=hasTrack?'record':canSpeak?'device':'file',state='idle',player=null,voice=null,utterance=null,queue=[],destroyed=false
   const q=s=>box.querySelector(s)
   const name=t('Cihazın sesi','Device voice')
   const title='ElevenLabs · Mehmet Arpali'
   box.innerHTML=`<div class="mk-console">
     <div class="mk-audio-row">
-    ${hasTrack&&canSpeak?`<select class="mk-mode" aria-label="Anlatıcı"><option value="record">${title}</option><option value="device">${name}</option></select>`:`<strong>${hasTrack?title:name}</strong>`}
+    <select class="mk-mode" aria-label="${t('Anlatıcı','Narrator')}">${hasTrack?`<option value="record">${title}</option>`:''}${canSpeak?`<option value="device">${name}</option>`:''}<option value="file">${t('Yerel dosya','Local file')}</option></select>
+    <button class="mk-pick">${t('Dosya seç','Choose file')}</button><input type="file" accept="audio/*" class="mk-file" hidden>
     <button class="mk-end">■ ${t('Durdur','Stop')}</button></div>
     <div class="mk-trackline" hidden><output>0:00</output><input type="range" min="0" max="1" value="0" step=".1" aria-label="Kayıtta ilerle" disabled><output>–:––</output><select aria-label="Anlatım hızı">${[.8,1,1.15,1.3,1.5].map(x=>`<option value="${x}">${x}×</option>`).join('')}</select></div>
     <div class="mk-device" hidden></div>
@@ -75,8 +76,8 @@ function ataturkAudio(en){
    const on=state==='playing',held=state==='paused'
    play.textContent=on?t('Ⅱ Duraklat','Ⅱ Pause'):held?t('▷ Sürdür','▷ Resume'):t('▷ Dinle','▷ Listen')
    play.setAttribute('aria-pressed',String(on))
-   play.title=mode==='record'?title:name
-   line.hidden=mode!=='record';device.hidden=mode==='record'
+   play.title=mode==='file'?t('Yerel dosya','Local file'):mode==='record'?title:name
+   line.hidden=mode==='device';device.hidden=mode!=='device'
    mix.value=muted?0:volume
    toggle.setAttribute('aria-pressed',String(!muted&&volume>0))
    q('.mk-mix output').textContent=mix.value+'%'
@@ -118,10 +119,11 @@ function ataturkAudio(en){
    box.hidden=false;notice.textContent=''
    const resume=state==='paused'
    state='playing';render()
-   if(mode==='record'){
+   if(mode!=='device'){
+    if(mode==='file'&&!localURL){stop(false);notice.textContent=t('Bu yazı için cihazdan bir ses dosyası seç.','Choose an audio file for this text.');return}
     if(!player){
      seek.disabled=true;q('.mk-trackline output:last-of-type').textContent='–:––'
-     const track=player=new Audio(source+key+'.mp3')
+     const track=player=new Audio(mode==='file'?localURL:source+key+'.mp3')
      track.onended=()=>{if(player===track)stop()}
      track.onerror=()=>{if(player===track)fail()}
      track.onloadedmetadata=()=>{
@@ -141,9 +143,21 @@ function ataturkAudio(en){
    if(state==='playing')soundtrack()
   }
   if(canSpeak)voice=readingVoice(device,lang,()=>stop(false))
+  const local=q('.mk-file')
+  q('.mk-pick').onclick=()=>local.click()
+  local.onchange=()=>{
+   if(!local.files.length)return
+   const restart=state==='playing'
+   stop(false)
+   if(localURL)URL.revokeObjectURL(localURL)
+   localURL=URL.createObjectURL(local.files[0])
+   mode=modeSelect.value='file';render()
+   if(restart)start()
+   notice.textContent=local.files[0].name
+  }
   if(modeSelect)modeSelect.onchange=()=>{
    const restart=state==='playing'
-   stop(false);mode=modeSelect.value;render();if(restart)start()
+   stop(false);mode=modeSelect.value;notice.textContent='';render();if(restart)start()
   }
   seek.oninput=()=>{if(player)player.currentTime=+seek.value}
   speed.onchange=()=>{save('speed',speed.value);if(player)player.playbackRate=+speed.value}
@@ -164,7 +178,7 @@ function ataturkAudio(en){
    render()
   }
   render()
-  return ()=>{destroyed=true;stop();voice?.dispose()}
+  return ()=>{destroyed=true;stop();voice?.dispose();if(localURL)URL.revokeObjectURL(localURL)}
  }
  return {mount,close(){silence();if(ctx)ctx.close();buffer=plain=ctx=gain=null}}
 }
